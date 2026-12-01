@@ -165,6 +165,8 @@
   .payamt b{font:800 28px/1 var(--title);color:var(--red-d)}
   .paybox .note{margin:0;background:var(--white)}
   .qrsave{display:block;margin-top:6px;font-weight:700;font-size:13px;color:var(--green-d)}
+  /* phones: one QR per row, full width, so it is big enough to scan */
+  @media (max-width:560px){.paybox .qrs{grid-template-columns:1fr}.paybox .qr img{max-width:340px;margin:0 auto}}
   .qrphone{background:#fff5f0;border:1px solid #f5c9c0;border-radius:10px;padding:8px 10px;font-size:14px;margin:0}
   .refwhy{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--red-d)}
   .proof{border:2px dashed var(--cream-2);border-radius:12px;padding:12px;background:var(--white)}
