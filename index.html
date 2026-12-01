@@ -44,10 +44,15 @@
     background:var(--red);color:var(--white);font-size:16px;vertical-align:3px}
 
   /* product */
-  .views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  figure{margin:0;background:var(--beige);border-radius:12px;padding:8px}
-  figure img{border-radius:8px;background:var(--white);aspect-ratio:465/500;object-fit:contain;width:100%}
-  figcaption{text-align:center;font-weight:700;font-size:14px;color:var(--navy);padding-top:6px}
+  .gallery .main{background:var(--white);border:2px solid var(--beige-2);border-radius:14px;overflow:hidden;
+    aspect-ratio:1/1;display:grid;place-items:center}
+  .gallery .main img{width:100%;height:100%;object-fit:contain;padding:8px}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .thumbs button{padding:4px 4px 6px;border:2px solid var(--beige-2);border-radius:10px;background:var(--white);cursor:pointer;font:inherit}
+  .thumbs button img{aspect-ratio:1;width:100%;object-fit:contain;border-radius:6px}
+  .thumbs button span{display:block;margin-top:4px;font-size:11px;line-height:1.2;font-weight:700;color:var(--navy)}
+  .thumbs button[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .cap{margin:10px 2px 0;font-weight:600;font-size:15px;color:var(--navy)}
   .prices{display:grid;gap:12px;margin-top:16px}
   .price{border:2px solid var(--navy);border-radius:12px;padding:12px 14px}
   .price .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -157,9 +162,10 @@
   <section class="card" id="produit">
     <h2><span class="n">1</span><span data-i18n="h_product"></span></h2>
     <div class="product">
-      <div class="views">
-        <figure><img id="imgFront" alt=""><figcaption data-i18n="front"></figcaption></figure>
-        <figure><img id="imgBack" alt=""><figcaption data-i18n="back"></figcaption></figure>
+      <div class="gallery">
+        <div class="main"><img id="mainImg" alt=""></div>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="cap" id="cap"></p>
       </div>
       <div class="prices" id="prices"></div>
     </div>
@@ -238,7 +244,9 @@ const CONFIG = {
   maxLines: 15,
   images: {
     front: "img/front.png",
+    frontDetail: "img/front-detail.png",
     back: "img/back.png",
+    backDetail: "img/back-detail.png",
     qrBfl: "",                   // e.g. "img/qr-bfl.png"
     qrOnepay: ""                 // e.g. "img/qr-onepay.png"
   },
@@ -252,7 +260,11 @@ const T = {
     years: "40ème anniversaire · 1986–2026",
     title: "T-shirts <span>40 ans</span> du LFIV",
     subtitle: "Commandez auprès des élèves de Terminale — les bénéfices leur sont reversés.",
-    h_product: "Le T-shirt", front: "Devant", back: "Dos",
+    h_product: "Le T-shirt", front: "Devant", back: "Dos", v_fd: "Logo devant", v_bd: "Logo dos",
+    cap_front: "Devant : petit logo « 40ème anniversaire » sur la poitrine.",
+    cap_fd: "Zoom sur le logo de poitrine.",
+    cap_back: "Dos : grand logo « 40ème ANNIVERSAIRE 1986–2026 » avec Lycée Français International de Vientiane Josué Hoffet.",
+    cap_bd: "Zoom sur le grand logo du dos.",
     Enfant: "Enfant", Adulte: "Adulte", sizes: "Tailles",
     h_order: "Commander",
     f_name: "Nom et prénom", f_class: "Classe (ou « parent / personnel »)", f_wa: "Numéro WhatsApp",
@@ -280,7 +292,11 @@ const T = {
     years: "ສະເຫຼີມສະຫຼອງ 40 ປີ · 1986–2026",
     title: "ເສື້ອຍືດ <span>40 ປີ</span> LFIV",
     subtitle: "ສັ່ງຊື້ນຳນັກຮຽນຊັ້ນ Terminale — ກຳໄລທັງໝົດມອບໃຫ້ນັກຮຽນ.",
-    h_product: "ເສື້ອຍືດ", front: "ດ້ານໜ້າ", back: "ດ້ານຫຼັງ",
+    h_product: "ເສື້ອຍືດ", front: "ດ້ານໜ້າ", back: "ດ້ານຫຼັງ", v_fd: "ໂລໂກ້ດ້ານໜ້າ", v_bd: "ໂລໂກ້ດ້ານຫຼັງ",
+    cap_front: "ດ້ານໜ້າ: ໂລໂກ້ນ້ອຍ « 40ème anniversaire » ຢູ່ໜ້າເອິກ.",
+    cap_fd: "ຂະຫຍາຍໂລໂກ້ໜ້າເອິກ.",
+    cap_back: "ດ້ານຫຼັງ: ໂລໂກ້ໃຫຍ່ « 40ème ANNIVERSAIRE 1986–2026 » ພ້ອມ Lycée Français International de Vientiane Josué Hoffet.",
+    cap_bd: "ຂະຫຍາຍໂລໂກ້ໃຫຍ່ດ້ານຫຼັງ.",
     Enfant: "ເດັກນ້ອຍ", Adulte: "ຜູ້ໃຫຍ່", sizes: "ຂະໜາດ",
     h_order: "ສັ່ງຊື້",
     f_name: "ຊື່ ແລະ ນາມສະກຸນ", f_class: "ຫ້ອງຮຽນ (ຫຼື « ຜູ້ປົກຄອງ / ພະນັກງານ »)", f_wa: "ເບີ WhatsApp",
@@ -308,7 +324,11 @@ const T = {
     years: "40th anniversary · 1986–2026",
     title: "LFIV <span>40 years</span> T-shirts",
     subtitle: "Order from the Terminale students — all profits go to them.",
-    h_product: "The T-shirt", front: "Front", back: "Back",
+    h_product: "The T-shirt", front: "Front", back: "Back", v_fd: "Front logo", v_bd: "Back logo",
+    cap_front: "Front: small “40ème anniversaire” logo on the chest.",
+    cap_fd: "Close-up of the chest logo.",
+    cap_back: "Back: large “40ème ANNIVERSAIRE 1986–2026” logo with Lycée Français International de Vientiane Josué Hoffet.",
+    cap_bd: "Close-up of the large back logo.",
     Enfant: "Kids", Adulte: "Adult", sizes: "Sizes",
     h_order: "Order",
     f_name: "Full name", f_class: "Class (or “parent / staff”)", f_wa: "WhatsApp number",
@@ -345,7 +365,7 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("imgFront").alt = t("front"); $("imgBack").alt = t("back");
+  renderGallery();
 
   $("prices").innerHTML = Object.entries(CONFIG.types).map(([k, v]) =>
     `<div class="price"><div class="row"><b>${t(k)}</b><span class="amt">${kip(v.price)}</span></div>
@@ -359,6 +379,27 @@ function renderStatic() {
   document.querySelectorAll(".line").forEach(renderLineLabels);
   if (lastOrder) showConfirm(lastOrder);
 }
+
+/* ----- product gallery ----- */
+const VIEWS = [
+  { img: "front", label: "front", cap: "cap_front" },
+  { img: "frontDetail", label: "v_fd", cap: "cap_fd" },
+  { img: "back", label: "back", cap: "cap_back" },
+  { img: "backDetail", label: "v_bd", cap: "cap_bd" }
+].filter(v => CONFIG.images[v.img]);
+let view = 0;
+function renderGallery() {
+  const v = VIEWS[view];
+  $("mainImg").src = CONFIG.images[v.img];
+  $("mainImg").alt = t(v.label);
+  $("cap").textContent = t(v.cap);
+  $("thumbs").innerHTML = VIEWS.map((w, i) =>
+    `<button type="button" data-i="${i}" aria-pressed="${i === view}"><img src="${CONFIG.images[w.img]}" alt=""><span>${t(w.label)}</span></button>`).join("");
+}
+$("thumbs").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b) { view = +b.dataset.i; renderGallery(); }
+});
 
 /* ----- order lines ----- */
 function addLine() {
@@ -523,8 +564,6 @@ function showConfirm(o) {
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; renderStatic(); update(); }));
 $("addLine").addEventListener("click", addLine);
 ["name", "klass", "wa"].forEach(id => $(id).addEventListener("input", () => { $(id).classList.remove("invalid"); setErr("e_" + id, null); }));
-$("imgFront").src = CONFIG.images.front;
-$("imgBack").src = CONFIG.images.back;
 $("cName").textContent = CONFIG.contact.name;
 $("cPhone").textContent = CONFIG.contact.phone;
 $("waBtn").href = CONFIG.contact.wa;
