@@ -156,7 +156,28 @@
   .done .warn{color:var(--red-d);font-weight:700}
   .linkbtn{font:inherit;font-weight:700;color:var(--red-d);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 
-  /* payment */
+  /* payment (after ordering) */
+  .paybox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;display:grid;gap:12px}
+  .paybox h4{margin:0;font:700 18px/1.2 var(--title)}
+  .payamt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .payamt b{font:800 28px/1 var(--title);color:var(--red-d)}
+  .paybox .note{margin:0;background:var(--white)}
+  .qrsave{display:block;margin-top:6px;font-weight:700;font-size:13px;color:var(--green-d)}
+  .qrphone{background:#fff5f0;border:1px solid #f5c9c0;border-radius:10px;padding:8px 10px;font-size:14px;margin:0}
+  .refwhy{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--red-d)}
+  .proof{border:2px dashed var(--cream-2);border-radius:12px;padding:12px;background:var(--white)}
+  .proof-title{margin:0 0 8px;font-weight:700}
+  .proof-input{position:absolute;width:1px;height:1px;opacity:0}
+  .proof-btn{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:10px;background:var(--red);color:var(--white);font-weight:700;cursor:pointer;margin:0}
+  .proof-btn.busy{opacity:.6;pointer-events:none}
+  .proof-msg{margin:8px 0 0;font-weight:600}
+  .proof-msg:empty{display:none}
+  .proof-msg.ok{color:var(--green-d)}
+  .proof-msg.err{color:var(--red-d)}
+  .waline{display:grid;gap:4px;justify-items:start;margin:14px 0}
+  .wabtn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:#1f8f4d;color:var(--white);font-weight:700;text-decoration:none}
+  .waline small{color:var(--muted)}
+  .proof-done{margin:10px 0 0;font-weight:700;color:var(--green-d)}
   .qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
   .qr{background:var(--cream);border-radius:14px;padding:10px;text-align:center}
   .qr img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--white);border-radius:10px}
@@ -279,19 +300,6 @@
       </form>
     </section>
   </div>
-
-  <!-- payment -->
-  <section class="card" id="paiement">
-    <h2 data-i18n="h_pay"></h2>
-    <p data-i18n="pay_intro"></p>
-    <div class="qrs" id="qrs"></div>
-    <div class="rule"><span data-i18n="pay_note"></span><br><code data-i18n="note_value"></code></div>
-    <ol class="steps">
-      <li data-i18n="step1"></li>
-      <li data-i18n="step2"></li>
-      <li data-i18n="step3"></li>
-    </ol>
-  </section>
 
   <!-- tracking -->
   <section class="card" id="suivi">
@@ -483,6 +491,42 @@ const T = {
   }
 };
 
+Object.assign(T.fr, {
+  pay_amount: "Montant à payer", qr_save: "Enregistrer le QR",
+  qr_phone: "Vous êtes sur ce téléphone ? Appuyez sur « Enregistrer le QR », puis dans l'appli de la banque choisissez Scanner → Galerie.",
+  step2b: "Payez {amount} avec la note « {note} ».",
+  ref_why_qr: "Important : écrivez ce numéro dans la note du virement.", ref_why_cash: "Donnez ce numéro au vendeur en payant.",
+  cash_how: "Payez {amount} en espèces ({where}) et donnez le numéro {ref}.",
+  proof_title: "Déjà payé ? Envoyez la capture d'écran du paiement.", proof_btn: "Choisir la capture",
+  proof_sending: "Envoi de la preuve…", proof_ok: "Preuve reçue ✓ Un vendeur va vérifier le paiement.",
+  proof_err: "Envoi impossible. Réessayez avec une autre image.", proof_have: "Preuve de paiement reçue ✓",
+  wa_send: "Envoyer ma commande sur WhatsApp", wa_help: "Ouvre WhatsApp avec le résumé, prêt à envoyer à {name}."
+});
+Object.assign(T.lo, {
+  pay_amount: "ຍອດທີ່ຕ້ອງຈ່າຍ", qr_save: "ບັນທຶກ QR",
+  qr_phone: "ຢູ່ໃນໂທລະສັບນີ້ບໍ? ກົດ « ບັນທຶກ QR » ແລ້ວໃນແອັບທະນາຄານ ເລືອກ ສະແກນ → ຮູບພາບ.",
+  step2b: "ຈ່າຍ {amount} ພ້ອມໝາຍເຫດ « {note} ».",
+  ref_why_qr: "ສຳຄັນ: ຂຽນເລກທີນີ້ໃນໝາຍເຫດການໂອນ.", ref_why_cash: "ບອກເລກທີນີ້ໃຫ້ຜູ້ຂາຍຕອນຈ່າຍເງິນ.",
+  cash_how: "ຈ່າຍ {amount} ເປັນເງິນສົດ ({where}) ແລະ ບອກເລກທີ {ref}.",
+  proof_title: "ຈ່າຍແລ້ວບໍ? ສົ່ງຮູບແຄັບໜ້າຈໍການຈ່າຍເງິນ.", proof_btn: "ເລືອກຮູບ",
+  proof_sending: "ກຳລັງສົ່ງ…", proof_ok: "ໄດ້ຮັບຫຼັກຖານແລ້ວ ✓ ຜູ້ຂາຍຈະກວດສອບການຈ່າຍເງິນ.",
+  proof_err: "ສົ່ງບໍ່ໄດ້. ລອງໃໝ່ດ້ວຍຮູບອື່ນ.", proof_have: "ໄດ້ຮັບຫຼັກຖານການຈ່າຍເງິນແລ້ວ ✓",
+  wa_send: "ສົ່ງຄຳສັ່ງຊື້ທາງ WhatsApp", wa_help: "ເປີດ WhatsApp ພ້ອມສະຫຼຸບ, ພ້ອມສົ່ງໃຫ້ {name}."
+});
+Object.assign(T.en, {
+  pay_amount: "Amount to pay", qr_save: "Save the QR",
+  qr_phone: "On this phone? Tap “Save the QR”, then in your banking app choose Scan → Gallery.",
+  step2b: "Pay {amount} with the note “{note}”.",
+  ref_why_qr: "Important: write this number in the transfer note.", ref_why_cash: "Give this number to the seller when you pay.",
+  cash_how: "Pay {amount} in cash ({where}) and give the number {ref}.",
+  proof_title: "Already paid? Send the screenshot of the payment.", proof_btn: "Choose the screenshot",
+  proof_sending: "Sending the proof…", proof_ok: "Proof received ✓ A seller will check the payment.",
+  proof_err: "Could not send. Try again with another image.", proof_have: "Payment proof received ✓",
+  wa_send: "Send my order on WhatsApp", wa_help: "Opens WhatsApp with the summary, ready to send to {name}."
+});
+// you can't scan a QR shown on your own phone: on touch screens, explain how to save it and open it from the gallery
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+
 const LS_DRAFT = "ts-draft", LS_LAST = "ts-last", LS_LANG = "ts-lang";
 let lang = "fr";
 try { if (T[localStorage.getItem(LS_LANG)]) lang = localStorage.getItem(LS_LANG); } catch (e) {}
@@ -505,8 +549,6 @@ function renderStatic() {
   $("prices").innerHTML = Object.entries(CONFIG.types).map(([k, v]) =>
     `<div class="price"><b>${t(k)}</b><span class="amt">${kip(v.price)}</span>
      <div class="sizes">${v.sizes.map(s => `<span>${s}</span>`).join("")}</div></div>`).join("");
-  const qr = (src, name) => `<div class="qr"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="QR ${name}"></a><b>${name}</b></div>`;
-  $("qrs").innerHTML = qr(CONFIG.images.qrBfl, "LYCEE HOFFET-APE · BFL") + qr(CONFIG.images.qrOnepay, "OnePay");
   $("classList").innerHTML = `<option value="${t("class_other")}">`;
   $("cName").textContent = CONFIG.contact.name;
   $("cPhone").textContent = CONFIG.contact.phone;
@@ -758,7 +800,10 @@ function success(order, res) {
 }
 
 function showDone(d) {
-  const note = `T-shirt ${d.name} ${d.ref}`;
+  const note = `T-shirt ${d.name} ${d.ref}`, amount = kip(d.total), qr = d.payMethod === "qr";
+  const qrCard = (src, name, file) => `<div class="qr"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="QR ${name}"></a><b>${name}</b>
+    <a class="qrsave" href="${src}" download="${file}-${esc(d.ref)}.png">${t("qr_save")}</a></div>`;
+  const wa = waLink(d);
   const box = $("done");
   box.hidden = false;
   box.innerHTML = `
@@ -767,15 +812,75 @@ function showDone(d) {
     <div class="refbox">
       <div class="lab">${t("ref_lab")}</div>
       <div class="refrow"><span class="ref">${esc(d.ref)}</span><button type="button" class="copy" data-copy="${esc(d.ref)}">${t("copy")}</button></div>
-      ${d.payMethod === "qr" ? `<div class="lab" style="margin-top:10px">${t("note_lab")}</div>
-      <div class="note"><code>${esc(note)}</code><button type="button" class="copy" data-copy="${esc(note)}">${t("copy")}</button></div>` : ""}
+      <p class="refwhy">${t(qr ? "ref_why_qr" : "ref_why_cash")}</p>
+    </div>
+    <div class="paybox">
+      <h4>${t("h_pay")}</h4>
+      <div class="payamt"><span>${t("pay_amount")}</span><b>${amount}</b></div>
+      ${qr ? `
+      <div><div class="lab">${t("note_lab")}</div>
+        <div class="note"><code>${esc(note)}</code><button type="button" class="copy" data-copy="${esc(note)}">${t("copy")}</button></div></div>
+      <div class="qrs">${qrCard(CONFIG.images.qrBfl, "LYCEE HOFFET-APE · BFL", "QR-BFL")}${qrCard(CONFIG.images.qrOnepay, "OnePay", "QR-OnePay")}</div>
+      ${TOUCH ? `<p class="qrphone">${esc(t("qr_phone"))}</p>` : ""}
+      <ol class="steps"><li>${t("step1")}</li><li>${esc(t("step2b", { amount, note }))}</li><li>${t("step3")}</li></ol>
+      <div id="doneProof"></div>` : `<p>${esc(t("cash_how", { amount, where: CONFIG.cash, ref: d.ref }))}</p>`}
     </div>
     <ul>${d.items.map(i => `<li>${t(i.type)} ${i.size} × ${i.qty}${CONFIG.types[i.type] ? " — " + kip(CONFIG.types[i.type].price * i.qty) : ""}</li>`).join("")}</ul>
-    <div><b>${t("total")} : ${kip(d.total)}</b></div>
-    <p class="warn">${d.payMethod === "qr" ? t("ok_qr") : esc(t("ok_cash", { where: CONFIG.cash, ref: d.ref }))}</p>
+    <div><b>${t("total")} : ${amount}</b></div>
+    ${wa ? `<div class="waline"><a class="wabtn" href="${wa}" target="_blank" rel="noopener">${t("wa_send")}</a><small>${esc(t("wa_help", { name: CONFIG.contact.name }))}</small></div>` : ""}
     <p>${t("ok_keep")}</p>
     <p><a href="#suivi" class="linkbtn" id="trackThis">${t("track_this")}</a> · <button type="button" class="linkbtn" id="newOrder">${t("new_order")}</button></p>`;
+  if (qr) $("doneProof").replaceWith(proofBox(d.ref, d.whatsapp));
   box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** WhatsApp message to the seller with the order summary (the buyer still presses Send). */
+function waLink(d) {
+  const digits = CONFIG.contact.phone.replace(/\D/g, "");
+  if (digits.length < 8) return "";
+  const lines = [`Bonjour, voici ma commande de T-shirts ${d.ref}`, `${d.name} (${d.klass})`]
+    .concat(d.items.map(i => `- ${i.type} ${i.size} x${i.qty}`))
+    .concat([`Total : ${kip(d.total)}`, `Paiement : ${d.payMethod === "qr" ? "QR" : "espèces"}`]);
+  return "https://wa.me/" + digits + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+/* ----- payment proof: screenshot shrunk on the phone, then stored in the sellers' Drive ----- */
+function shrinkImage(file) {
+  return new Promise((ok, ko) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error("image")); };
+    img.src = url;
+  });
+}
+function proofBox(ref, whatsapp) {
+  const wrap = document.createElement("div"), id = "pf" + Math.random().toString(36).slice(2, 7);
+  wrap.className = "proof";
+  wrap.innerHTML = `<p class="proof-title">${t("proof_title")}</p>
+    <input type="file" accept="image/*" id="${id}" class="proof-input"><label class="proof-btn" for="${id}">${t("proof_btn")}</label>
+    <p class="proof-msg" aria-live="polite"></p>`;
+  const input = wrap.querySelector("input"), btn = wrap.querySelector("label"), msg = wrap.querySelector(".proof-msg");
+  input.addEventListener("change", () => {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const fail = () => { btn.classList.remove("busy"); msg.className = "proof-msg err"; msg.textContent = t("proof_err"); input.value = ""; };
+    btn.classList.add("busy"); msg.className = "proof-msg"; msg.textContent = t("proof_sending");
+    shrinkImage(f)
+      .then(image => post({ action: "proof", ref, whatsapp, image }))
+      .then(res => {
+        if (!res || !res.ok) return fail();
+        btn.hidden = true; msg.className = "proof-msg ok"; msg.textContent = t("proof_ok");
+        if (lastTrack && lastTrack.ref === ref) lastTrack.proof = true;
+      })
+      .catch(fail);
+  });
+  return wrap;
 }
 $("done").addEventListener("click", (e) => {
   const c = e.target.closest("[data-copy]");
@@ -801,6 +906,10 @@ function renderTrack(res) {
     <span>${esc(res.ref)}</span><b>${t("st_" + res.status)}</b>
     ${res.status !== "cancelled" ? `<div class="bar4">${[1, 2, 3].map(i => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>` : ""}
     <div>${esc(res.items || "")}${res.total ? " · " + kip(res.total) : ""}</div></div>`;
+  if (res.pay === "qr" && res.status === "received") {
+    if (res.proof) out.insertAdjacentHTML("beforeend", `<p class="proof-done">${t("proof_have")}</p>`);
+    else out.appendChild(proofBox(res.ref, $("tWa").value.trim()));
+  }
 }
 function checkStatus() {
   const ref = $("tRef").value.trim().toUpperCase().replace(/\s+/g, ""), wa = $("tWa").value.trim();
