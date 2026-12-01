@@ -7,22 +7,22 @@
 <meta name="description" content="T-shirts du 40ème anniversaire du LFIV (1986–2026) — vendus par les élèves de Terminale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Caveat+Brush&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#e23a3a; --red-d:#a91f25; --cream:#fbe6c9; --cream-2:#f0d3ad; --green:#5fa647; --green-d:#3d8530;
     --white:#fff; --ink:#3a1c1c; --muted:#7a5c5c; --radius:20px;
-    --title:"Luckiest Guy","Noto Sans Lao",system-ui,sans-serif;
+    --title:"Poppins","Noto Sans Lao",system-ui,sans-serif; --bg:#f7efe4; --line:#eadfce;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{margin:0;background:var(--red);color:var(--ink);font:500 16px/1.5 "Poppins","Noto Sans Lao",system-ui,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Poppins","Noto Sans Lao",system-ui,sans-serif}
   img{max-width:100%;display:block}
   [hidden]{display:none!important}
   .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 
   /* top bar + languages */
-  .bar{color:var(--cream)}
+  .bar{color:var(--cream);background:var(--red)}
   .bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px}
   .bar small{font-weight:600;letter-spacing:.04em}
   .langs{display:flex;gap:4px}
@@ -31,21 +31,20 @@
   .langs button[aria-pressed="true"]{background:var(--cream);color:var(--red-d);border-color:var(--cream)}
 
   /* header (poster style) */
-  header.hero{color:var(--cream);padding:8px 0 26px}
+  header.hero{color:var(--cream);background:var(--red);padding:8px 0 30px}
   .years{display:inline-block;margin-bottom:10px;background:var(--cream);color:var(--red-d);font-weight:700;
     border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.04em}
-  .hero h1{margin:0;font:400 clamp(40px,10vw,76px)/.95 var(--title);text-transform:uppercase;letter-spacing:.01em}
-  .hero h1 span{display:inline-block;color:var(--green);font-family:"Caveat Brush","Noto Sans Lao",cursive;
-    font-size:1.35em;transform:rotate(-4deg);margin:0 .08em;line-height:.9;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+  .hero h1{margin:0;font:800 clamp(34px,7vw,56px)/1.05 var(--title);letter-spacing:-.02em}
+  .hero h1 span{color:#b8e6a3}
   .hero p{margin:14px 0 0;max-width:46ch;font-size:17px;font-weight:600}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chips span{background:rgba(0,0,0,.14);border-radius:999px;padding:4px 14px;font-weight:600;font-size:14px}
   .chips b{color:var(--white);margin-left:6px}
-  .checks{height:56px;background:conic-gradient(var(--cream) 25%,var(--red) 0 50%,var(--cream) 0 75%,var(--red) 0) 0 0/56px 56px}
+  .checks{height:12px;background:conic-gradient(var(--cream) 25%,var(--red) 0 50%,var(--cream) 0 75%,var(--red) 0) 0 0/12px 12px}
 
   main{padding:28px 0 40px;display:grid;gap:20px}
-  .card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:0 6px 0 rgba(120,20,20,.25)}
-  h2{margin:0 0 16px;font:400 28px/1 var(--title);text-transform:uppercase;color:var(--red-d);letter-spacing:.01em}
+  .card{background:var(--white);border-radius:16px;padding:20px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(60,30,20,.06)}
+  h2{margin:0 0 16px;font:700 24px/1.2 var(--title);color:var(--ink);letter-spacing:-.01em}
 
   /* layout: viewer on the left (sticky), order on the right */
   .layout{display:grid;gap:20px;align-items:start}
@@ -61,29 +60,23 @@
   .toggle button{border:0;background:transparent;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--muted);border-radius:9px;cursor:pointer}
   .toggle button[aria-pressed="true"]{background:var(--white);color:var(--red-d);box-shadow:0 1px 2px rgba(0,0,0,.15)}
   .hint{font-size:12px;color:var(--muted)}
-  .stage{position:relative;background:var(--red);border-radius:16px;overflow:hidden;aspect-ratio:1/1;cursor:zoom-in}
+  .stage{position:relative;background:var(--white);border-radius:12px;overflow:hidden;aspect-ratio:4/5;cursor:zoom-in}
   .stage img{width:100%;height:100%;object-fit:contain}
-  .stage.detail{background:var(--white)}
   .lens{position:absolute;width:170px;height:170px;border-radius:50%;border:3px solid var(--white);
     box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;background-repeat:no-repeat;background-color:var(--white);display:none}
-  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .thumbs button{padding:4px 4px 6px;border:2px solid var(--cream-2);border-radius:12px;background:var(--cream);cursor:pointer;font:inherit}
-  .thumbs button img{aspect-ratio:1;width:100%;object-fit:contain;border-radius:8px;background:var(--white)}
-  .thumbs button span{display:block;margin-top:4px;font-size:11px;line-height:1.2;font-weight:700;color:var(--red-d)}
-  .thumbs button[aria-pressed="true"]{border-color:var(--green-d);box-shadow:0 0 0 2px var(--green-d)}
   .cap{margin:0;font-weight:600;font-size:15px}
   .prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .price{background:var(--cream);border-radius:16px;padding:12px 14px}
-  .price b{display:block;font:400 20px/1 var(--title);color:var(--red-d);text-transform:uppercase;padding-top:2px}
-  .price .amt{display:block;font:400 24px/1.1 var(--title);color:var(--green-d);margin-top:6px}
+  .price b{display:block;font:600 15px/1.2 var(--title);color:var(--ink)}
+  .price .amt{display:block;font:700 20px/1.2 var(--title);color:var(--red-d);margin-top:4px}
   .sizes{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
   .sizes span{background:var(--white);border-radius:6px;padding:0 7px;font-weight:700;font-size:12px;color:var(--red-d)}
 
   /* order form */
-  .step{display:flex;align-items:center;gap:10px;margin:22px 0 14px;font:400 22px/1 var(--title);color:var(--red-d);text-transform:uppercase}
+  .step{display:flex;align-items:center;gap:10px;margin:24px 0 14px;font:700 19px/1.2 var(--title);color:var(--ink)}
   .step:first-child{margin-top:0}
-  .step i{font-style:normal;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;
-    background:var(--green);color:var(--white);font-size:18px;padding-top:3px}
+  .step i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+    background:var(--red);color:var(--white);font-size:14px;font-weight:700}
   label,.lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--red-d)}
   .field{margin-bottom:14px}
   .help{font-size:12px;color:var(--muted);margin-top:4px}
@@ -97,7 +90,7 @@
 
   .lines{display:grid;gap:10px;margin-bottom:10px}
   .line{background:var(--cream);border-radius:14px;padding:12px}
-  .lh{display:flex;justify-content:space-between;align-items:center;font:400 18px/1 var(--title);color:var(--red-d);padding-top:3px}
+  .lh{display:flex;justify-content:space-between;align-items:center;font:700 15px/1.2 var(--title);color:var(--ink)}
   .line .lab{font-size:12px;margin:12px 0 6px}
   .seg{display:flex;border:2px solid var(--cream-2);border-radius:12px;overflow:hidden;background:var(--white)}
   .seg button{flex:1 1 0;min-width:0;min-height:46px;border:0;border-left:1px solid var(--cream-2);background:var(--white);
@@ -125,8 +118,8 @@
   .recap li.empty{color:var(--muted);font-weight:500}
   .total{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;padding:14px 18px;
     background:var(--green-d);color:var(--white);border-radius:14px}
-  .total span{font:400 20px/1 var(--title);text-transform:uppercase;padding-top:3px}
-  .total output{font:400 30px/1 var(--title);padding-top:3px}
+  .total span{font:600 16px/1 var(--title)}
+  .total output{font:800 24px/1 var(--title)}
   .payopts{display:grid;gap:8px}
   .payopt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--cream-2);border-radius:14px;padding:12px 14px;cursor:pointer;margin:0;color:var(--ink);font-weight:500}
   .payopt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--red)}
@@ -134,19 +127,20 @@
   .payopt small{display:block;color:var(--muted);font-size:13px}
   .payopt:has(input:checked){border-color:var(--red);background:#fff5f0}
   .payopts.invalid .payopt{border-color:var(--red)}
-  .submit{margin-top:18px;width:100%;min-height:58px;font:400 22px/1 var(--title);text-transform:uppercase;padding-top:4px;
-    color:var(--cream);background:var(--red);border:0;border-radius:14px;cursor:pointer;box-shadow:0 4px 0 var(--red-d)}
+  .submit{margin-top:18px;width:100%;min-height:54px;font:700 17px/1 var(--title);
+    color:var(--white);background:var(--red);border:0;border-radius:12px;cursor:pointer}
+  .submit:hover{background:var(--red-d)}
   .submit:disabled{opacity:.6;cursor:default}
   .formerr{color:var(--red-d);font-weight:700;margin-top:10px}
   .formerr:empty{display:none}
   .closed{background:var(--cream);border-radius:14px;padding:18px;font-weight:700;color:var(--red-d);text-align:center}
 
   /* confirmation */
-  .done h3{margin:0 0 4px;color:var(--green-d);font:400 28px/1.1 var(--title)}
+  .done h3{margin:0 0 4px;color:var(--green-d);font:700 24px/1.2 var(--title)}
   .refbox{border:3px solid var(--red);border-radius:16px;padding:14px 16px;margin:14px 0;background:#fff5f0}
   .refbox .lab{margin:0}
   .refrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .ref{font:400 40px/1 var(--title);color:var(--red-d);letter-spacing:.02em;padding-top:4px}
+  .ref{font:800 34px/1 var(--title);color:var(--red-d);letter-spacing:.02em}
   .copy{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--red);background:var(--white);color:var(--red-d);border-radius:10px;padding:6px 14px;cursor:pointer}
   .note{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;background:var(--cream);border-radius:10px;padding:8px 10px}
   .note code{font:700 16px "Poppins","Noto Sans Lao",sans-serif;color:var(--red-d);word-break:break-word}
@@ -167,12 +161,12 @@
   /* tracking */
   .track{display:grid;gap:12px}
   @media (min-width:720px){.track{grid-template-columns:1fr 1fr auto;align-items:end}.track .field{margin:0}}
-  .tbtn{min-height:48px;font:400 18px/1 var(--title);text-transform:uppercase;padding:4px 22px 0;color:var(--cream);background:var(--green-d);border:0;border-radius:12px;cursor:pointer}
+  .tbtn{min-height:48px;font:700 15px/1 var(--title);padding:0 22px;color:var(--cream);background:var(--green-d);border:0;border-radius:12px;cursor:pointer}
   .tbtn:disabled{opacity:.6}
   .tres{margin-top:14px}
   .tres:empty{display:none}
   .status{border-radius:14px;padding:14px 16px;background:var(--cream)}
-  .status b{display:block;font:400 22px/1.1 var(--title);color:var(--red-d);padding-top:3px}
+  .status b{display:block;font:700 18px/1.3 var(--title);color:var(--red-d)}
   .status.ok b{color:var(--green-d)}
   .bar4{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 6px}
   .bar4 i{height:8px;border-radius:4px;background:var(--white)}
@@ -180,10 +174,10 @@
 
   /* contact */
   .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-  .contact .who b{display:block;font:400 26px/1.1 var(--title);color:var(--red-d)}
+  .contact .who b{display:block;font:700 20px/1.2 var(--title);color:var(--ink)}
   .wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;
     border-radius:999px;background:var(--green-d);color:var(--white);font-weight:700;text-decoration:none}
-  footer{text-align:center;color:var(--cream);font-size:13px;padding:0 16px 32px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
 
   /* zoom overlay */
   .zoom{position:fixed;inset:0;z-index:20;background:rgba(30,10,10,.92);overflow:auto;cursor:zoom-out;display:grid;place-items:center;padding:16px}
@@ -224,7 +218,6 @@
       </div>
       <div class="stage" id="stage"><img id="mainImg" alt=""><div class="lens" id="lens"></div></div>
       <div class="hint" data-i18n="hint"></div>
-      <div class="thumbs" id="thumbs"></div>
       <p class="cap" id="cap"></p>
       <div class="prices" id="prices"></div>
     </section>
@@ -329,8 +322,8 @@ const CONFIG = {
   maxQty: 10,                    // per line
   maxLines: 15,
   images: {
-    front: "img/front.png", frontDetail: "img/front-detail.png",
-    back: "img/back.png", backDetail: "img/back-detail.png",
+    front: "img/front.png",
+    back: "img/back.png",
     qrBfl: "img/qr-bfl.png", qrOnepay: "img/qr-onepay.png"
   },
   contact: { name: "Jonathan", phone: "+856 20 54 646 650" }
@@ -343,12 +336,10 @@ const T = {
     years: "40ème anniversaire · 1986–2026",
     title: "T-shirts <span>40 ans</span> du LFIV",
     subtitle: "Commandez auprès des élèves de Terminale — les bénéfices leur sont reversés.",
-    h_product: "Le T-shirt", front: "Devant", back: "Dos", v_fd: "Logo devant", v_bd: "Logo dos",
+    h_product: "Le T-shirt", front: "Devant", back: "Dos",
     hint: "Survolez pour la loupe · touchez pour agrandir",
     cap_front: "Devant : petit logo « 40ème anniversaire » sur la poitrine.",
-    cap_fd: "Zoom sur le logo de poitrine.",
     cap_back: "Dos : grand logo « 40ème ANNIVERSAIRE 1986–2026 » avec Lycée Français International de Vientiane Josué Hoffet.",
-    cap_bd: "Zoom sur le grand logo du dos.",
     Enfant: "Enfant", Adulte: "Adulte",
     s_who: "Qui commande ?", s_items: "Vos T-shirts", s_recap: "Récapitulatif",
     f_name: "Nom et prénom", ph_name: "ex. Marie Dupont", f_class: "Classe (ou « parent / personnel »)", ph_class: "ex. 1ère B",
@@ -392,12 +383,10 @@ const T = {
     years: "ສະເຫຼີມສະຫຼອງ 40 ປີ · 1986–2026",
     title: "ເສື້ອຍືດ <span>40 ປີ</span> LFIV",
     subtitle: "ສັ່ງຊື້ນຳນັກຮຽນຊັ້ນ Terminale — ກຳໄລທັງໝົດມອບໃຫ້ພວກເຂົາ.",
-    h_product: "ເສື້ອຍືດ", front: "ດ້ານໜ້າ", back: "ດ້ານຫຼັງ", v_fd: "ໂລໂກ້ດ້ານໜ້າ", v_bd: "ໂລໂກ້ດ້ານຫຼັງ",
+    h_product: "ເສື້ອຍືດ", front: "ດ້ານໜ້າ", back: "ດ້ານຫຼັງ",
     hint: "ວາງເມົ້າເພື່ອຂະຫຍາຍ · ແຕະເພື່ອເບິ່ງໃຫຍ່",
     cap_front: "ດ້ານໜ້າ: ໂລໂກ້ນ້ອຍ « 40ème anniversaire » ຢູ່ໜ້າເອິກ.",
-    cap_fd: "ຂະຫຍາຍໂລໂກ້ໜ້າເອິກ.",
     cap_back: "ດ້ານຫຼັງ: ໂລໂກ້ໃຫຍ່ « 40ème ANNIVERSAIRE 1986–2026 » ພ້ອມ Lycée Français International de Vientiane Josué Hoffet.",
-    cap_bd: "ຂະຫຍາຍໂລໂກ້ໃຫຍ່ດ້ານຫຼັງ.",
     Enfant: "ເດັກນ້ອຍ", Adulte: "ຜູ້ໃຫຍ່",
     s_who: "ໃຜເປັນຜູ້ສັ່ງ?", s_items: "ເສື້ອຂອງທ່ານ", s_recap: "ສະຫຼຸບ",
     f_name: "ຊື່ ແລະ ນາມສະກຸນ", ph_name: "ຕົວຢ່າງ: ສົມພອນ ແກ້ວມະນີ", f_class: "ຫ້ອງຮຽນ (ຫຼື « ຜູ້ປົກຄອງ / ພະນັກງານ »)", ph_class: "ຕົວຢ່າງ: 1ère B",
@@ -441,12 +430,10 @@ const T = {
     years: "40th anniversary · 1986–2026",
     title: "LFIV <span>40 years</span> T-shirts",
     subtitle: "Order from the Terminale students — all profits go to them.",
-    h_product: "The T-shirt", front: "Front", back: "Back", v_fd: "Front logo", v_bd: "Back logo",
+    h_product: "The T-shirt", front: "Front", back: "Back",
     hint: "Hover for the magnifier · tap to enlarge",
     cap_front: "Front: small “40ème anniversaire” logo on the chest.",
-    cap_fd: "Close-up of the chest logo.",
     cap_back: "Back: large “40ème ANNIVERSAIRE 1986–2026” logo with Lycée Français International de Vientiane Josué Hoffet.",
-    cap_bd: "Close-up of the large back logo.",
     Enfant: "Kids", Adulte: "Adult",
     s_who: "Who is ordering?", s_items: "Your T-shirts", s_recap: "Summary",
     f_name: "Full name", ph_name: "e.g. Marie Dupont", f_class: "Class (or “parent / staff”)", ph_class: "e.g. 1ère B",
@@ -530,24 +517,18 @@ function renderStatic() {
 /* ----- viewer: front/back, close-ups, magnifier, zoom ----- */
 const VIEWS = [
   { img: "front", label: "front", cap: "cap_front", side: "front" },
-  { img: "frontDetail", label: "v_fd", cap: "cap_fd", side: "front" },
-  { img: "back", label: "back", cap: "cap_back", side: "back" },
-  { img: "backDetail", label: "v_bd", cap: "cap_bd", side: "back" }
+  { img: "back", label: "back", cap: "cap_back", side: "back" }
 ];
 let view = 0;
 function renderGallery() {
   const v = VIEWS[view];
   $("mainImg").src = CONFIG.images[v.img];
   $("mainImg").alt = t(v.label);
-  $("stage").classList.toggle("detail", /Detail$/.test(v.img));
   $("cap").textContent = t(v.cap);
   $("sideToggle").innerHTML = ["front", "back"].map(s =>
     `<button type="button" data-side="${s}" aria-pressed="${v.side === s}">${t(s)}</button>`).join("");
-  $("thumbs").innerHTML = VIEWS.map((w, i) =>
-    `<button type="button" data-i="${i}" aria-pressed="${i === view}"><img src="${CONFIG.images[w.img]}" alt=""><span>${t(w.label)}</span></button>`).join("");
 }
-$("thumbs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { view = +b.dataset.i; renderGallery(); } });
-$("sideToggle").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { view = b.dataset.side === "front" ? 0 : 2; renderGallery(); } });
+$("sideToggle").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { view = b.dataset.side === "front" ? 0 : 1; renderGallery(); } });
 
 const stage = $("stage"), lens = $("lens"), ZOOM = 2.6;
 stage.addEventListener("pointermove", (e) => {
