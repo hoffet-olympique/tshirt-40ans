@@ -108,6 +108,8 @@
   .seg button small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
   .seg button[aria-pressed="true"]{background:var(--red);color:var(--white)}
   .seg button[aria-pressed="true"] small{color:var(--cream)}
+  .seg button:disabled{background:#f4efe8;color:#b9aaa0;cursor:not-allowed}
+  .seg button:disabled small{color:#b9aaa0}
   .seg.invalid{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
   .qrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
   .stepper{display:inline-flex;align-items:center;border:2px solid var(--cream-2);border-radius:12px;background:var(--white);overflow:hidden}
@@ -210,7 +212,7 @@
 
   /* zoom overlay */
   .zoom{position:fixed;inset:0;z-index:20;background:rgba(30,10,10,.92);overflow:auto;cursor:zoom-out;display:grid;place-items:center;padding:16px}
-  .zoom img{width:min(1100px,200vw);max-width:none;background:var(--white);border-radius:12px}
+  .zoom img{height:min(90vh,1400px);width:auto;max-width:none;background:var(--white);border-radius:12px}
   .zoom button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--red-d);font-size:24px;font-weight:800;cursor:pointer}
 </style>
 </head>
@@ -500,7 +502,12 @@ Object.assign(T.fr, {
   proof_title: "Déjà payé ? Envoyez la capture d'écran du paiement.", proof_btn: "Choisir la capture",
   proof_sending: "Envoi de la preuve…", proof_ok: "Preuve reçue ✓ Un vendeur va vérifier le paiement.",
   proof_err: "Envoi impossible. Réessayez avec une autre image.", proof_have: "Preuve de paiement reçue ✓",
-  wa_send: "Envoyer ma commande sur WhatsApp", wa_help: "Ouvre WhatsApp avec le résumé, prêt à envoyer à {name}."
+  wa_send: "Envoyer ma commande sur WhatsApp", wa_help: "Ouvre WhatsApp avec le résumé, prêt à envoyer à {name}.",
+  soldout: "épuisé", left_n: "reste {n}",
+  e_stock: "Plus assez de stock : {list}. Changez la taille ou la quantité.",
+  e_toomany: "Ce numéro WhatsApp a déjà passé beaucoup de commandes. Contactez {name} pour en faire d'autres.",
+  proof_max: "Nombre maximum de captures atteint pour cette commande. Contactez {name}.",
+  sending: "Envoi… (jusqu'à une minute s'il y a beaucoup de monde)", hint: "Touchez ou cliquez pour agrandir"
 });
 Object.assign(T.lo, {
   pay_amount: "ຍອດທີ່ຕ້ອງຈ່າຍ", qr_save: "ບັນທຶກ QR",
@@ -511,7 +518,12 @@ Object.assign(T.lo, {
   proof_title: "ຈ່າຍແລ້ວບໍ? ສົ່ງຮູບແຄັບໜ້າຈໍການຈ່າຍເງິນ.", proof_btn: "ເລືອກຮູບ",
   proof_sending: "ກຳລັງສົ່ງ…", proof_ok: "ໄດ້ຮັບຫຼັກຖານແລ້ວ ✓ ຜູ້ຂາຍຈະກວດສອບການຈ່າຍເງິນ.",
   proof_err: "ສົ່ງບໍ່ໄດ້. ລອງໃໝ່ດ້ວຍຮູບອື່ນ.", proof_have: "ໄດ້ຮັບຫຼັກຖານການຈ່າຍເງິນແລ້ວ ✓",
-  wa_send: "ສົ່ງຄຳສັ່ງຊື້ທາງ WhatsApp", wa_help: "ເປີດ WhatsApp ພ້ອມສະຫຼຸບ, ພ້ອມສົ່ງໃຫ້ {name}."
+  wa_send: "ສົ່ງຄຳສັ່ງຊື້ທາງ WhatsApp", wa_help: "ເປີດ WhatsApp ພ້ອມສະຫຼຸບ, ພ້ອມສົ່ງໃຫ້ {name}.",
+  soldout: "ໝົດແລ້ວ", left_n: "ເຫຼືອ {n}",
+  e_stock: "ສິນຄ້າບໍ່ພໍ: {list}. ກະລຸນາປ່ຽນຂະໜາດ ຫຼື ຈຳນວນ.",
+  e_toomany: "ເບີ WhatsApp ນີ້ສັ່ງຊື້ຫຼາຍແລ້ວ. ກະລຸນາຕິດຕໍ່ {name} ເພື່ອສັ່ງເພີ່ມ.",
+  proof_max: "ສົ່ງຮູບຄົບຈຳນວນສູງສຸດແລ້ວສຳລັບຄຳສັ່ງຊື້ນີ້. ກະລຸນາຕິດຕໍ່ {name}.",
+  sending: "ກຳລັງສົ່ງ… (ອາດໃຊ້ເວລາເຖິງໜຶ່ງນາທີ ຖ້າມີຄົນຫຼາຍ)", hint: "ແຕະ ຫຼື ຄລິກເພື່ອເບິ່ງໃຫຍ່"
 });
 Object.assign(T.en, {
   pay_amount: "Amount to pay", qr_save: "Save the QR",
@@ -522,7 +534,12 @@ Object.assign(T.en, {
   proof_title: "Already paid? Send the screenshot of the payment.", proof_btn: "Choose the screenshot",
   proof_sending: "Sending the proof…", proof_ok: "Proof received ✓ A seller will check the payment.",
   proof_err: "Could not send. Try again with another image.", proof_have: "Payment proof received ✓",
-  wa_send: "Send my order on WhatsApp", wa_help: "Opens WhatsApp with the summary, ready to send to {name}."
+  wa_send: "Send my order on WhatsApp", wa_help: "Opens WhatsApp with the summary, ready to send to {name}.",
+  soldout: "sold out", left_n: "{n} left",
+  e_stock: "Not enough stock: {list}. Change the size or quantity.",
+  e_toomany: "This WhatsApp number has already placed many orders. Contact {name} to order more.",
+  proof_max: "Maximum number of screenshots reached for this order. Contact {name}.",
+  sending: "Sending… (up to a minute when many people order)", hint: "Tap or click to enlarge"
 });
 // you can't scan a QR shown on your own phone: on touch screens, explain how to save it and open it from the gallery
 const TOUCH = matchMedia("(pointer: coarse)").matches;
@@ -534,8 +551,11 @@ const $ = (id) => document.getElementById(id);
 const t = (k, vars) => String(T[lang][k] ?? T.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, v) => vars && vars[v] !== undefined ? vars[v] : "");
 const kip = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + CONFIG.currency;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } },
-                set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+// name / WhatsApp are kept only while this tab is open, so the next person on a shared computer doesn't see them
+const store = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k) || "null"); } catch (e) { return null; } },
+                set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+                del: (k) => { try { sessionStorage.removeItem(k); } catch (e) {} } };
+try { localStorage.removeItem("ts-draft"); localStorage.removeItem("ts-last"); } catch (e) {}   // left by the previous version
 
 /* ----- static texts ----- */
 function renderStatic() {
@@ -584,6 +604,7 @@ const stage = $("stage"), lens = $("lens"), ZOOM = 2.6;
 stage.addEventListener("pointermove", (e) => {
   if (e.pointerType !== "mouse") return;
   const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if ($("mainImg").naturalWidth < r.width * 1.5) return;   // a small photo would only look blurry
   lens.style.display = "block";
   lens.style.left = (x - 85) + "px"; lens.style.top = (y - 85) + "px";
   lens.style.backgroundImage = `url("${$("mainImg").src}")`;
@@ -609,24 +630,35 @@ function addLine(data) {
   renderLine(div);
 }
 
-// Sizes come from the chosen type, so an invalid size can't be picked.
+// How many of this type/size this line may still take (stock left minus the other lines); maxQty when unlimited.
+function maxFor(type, size, div) {
+  const left = CONFIG.types[type]?.left?.[size];
+  if (left === undefined) return CONFIG.maxQty;
+  const others = readItems().filter(i => i.el !== div && i.type === type && i.size === size).reduce((a, i) => a + i.qty, 0);
+  return Math.max(0, Math.min(CONFIG.maxQty, left - others));
+}
+const soldOut = (type, size) => CONFIG.types[type]?.left?.[size] === 0;
+const typeSoldOut = (type) => (CONFIG.types[type]?.sizes || []).every(z => soldOut(type, z));
+
+// Sizes come from the chosen type, so an invalid size can't be picked; sold-out sizes are greyed out.
 function renderLine(div) {
   const n = [...$("lines").children].indexOf(div) + 1;
   if (!CONFIG.types[div.dataset.type]) div.dataset.type = "";
-  if (!(CONFIG.types[div.dataset.type]?.sizes || []).includes(div.dataset.size)) div.dataset.size = "";
-  const { type, size } = div.dataset, qty = +div.dataset.qty;
+  if (!(CONFIG.types[div.dataset.type]?.sizes || []).includes(div.dataset.size) || maxFor(div.dataset.type, div.dataset.size, div) === 0) div.dataset.size = "";
+  if (div.dataset.size) div.dataset.qty = Math.max(1, Math.min(+div.dataset.qty, maxFor(div.dataset.type, div.dataset.size, div)));
+  const { type, size } = div.dataset, qty = +div.dataset.qty, max = size ? maxFor(type, size, div) : CONFIG.maxQty;
   const sizes = CONFIG.types[type]?.sizes || [];
-  const btn = (act, val, on, html) => `<button type="button" data-act="${act}" data-v="${val}" aria-pressed="${on}">${html}</button>`;
+  const btn = (act, val, on, html, off) => `<button type="button" data-act="${act}" data-v="${val}" aria-pressed="${on}" ${off ? "disabled" : ""}>${html}</button>`;
   div.innerHTML = `
     <div class="lh"><span>${t("item")} ${n}</span><button type="button" class="rm" data-act="rm" aria-label="${t("remove")}">×</button></div>
     <div class="lab">${t("type")}</div>
     <div class="seg seg-ty" role="group" aria-label="${t("type")}">${Object.keys(CONFIG.types).map(k =>
-      btn("type", k, k === type, `${t(k)}<small>${kip(CONFIG.types[k].price)}</small>`)).join("")}</div>
+      btn("type", k, k === type, `${t(k)}<small>${typeSoldOut(k) ? t("soldout") : kip(CONFIG.types[k].price)}</small>`, typeSoldOut(k))).join("")}</div>
     ${type ? `<div class="lab">${t("size")}</div>
-    <div class="seg seg-sz" role="group" aria-label="${t("size")}">${sizes.map(s => btn("size", s, s === size, s)).join("")}</div>` : ""}
+    <div class="seg seg-sz" role="group" aria-label="${t("size")}">${sizes.map(s => btn("size", s, s === size, maxFor(type, s, div) === 0 ? `${s}<small>${t("soldout")}</small>` : s, maxFor(type, s, div) === 0)).join("")}</div>` : ""}
     <div class="qrow">
       <div><div class="lab">${t("qty")}</div>
-        <div class="stepper"><button type="button" data-act="minus" aria-label="−1" ${qty <= 1 ? "disabled" : ""}>−</button><output>${qty}</output><button type="button" data-act="plus" aria-label="+1" ${qty >= CONFIG.maxQty ? "disabled" : ""}>+</button></div></div>
+        <div class="stepper"><button type="button" data-act="minus" aria-label="−1" ${qty <= 1 ? "disabled" : ""}>−</button><output>${qty}</output><button type="button" data-act="plus" aria-label="+1" ${qty >= max ? "disabled" : ""}>+</button></div></div>
       <div class="sub"><span>${t("line_total")}</span><b class="lt">—</b></div>
     </div>`;
 }
@@ -639,10 +671,10 @@ $("lines").addEventListener("click", (e) => {
     case "type": d.type = b.dataset.v; break;
     case "size": d.size = b.dataset.v; break;
     case "minus": d.qty = Math.max(1, +d.qty - 1); break;
-    case "plus": d.qty = Math.min(CONFIG.maxQty, +d.qty + 1); break;
+    case "plus": d.qty = Math.min(d.size ? maxFor(d.type, d.size, div) : CONFIG.maxQty, +d.qty + 1); break;
     case "rm": div.remove(); document.querySelectorAll(".line").forEach(renderLine); update(); return;
   }
-  renderLine(div);
+  document.querySelectorAll(".line").forEach(renderLine);   // other lines' limits depend on this one
   update();
 });
 $("addLine").addEventListener("click", () => { addLine(); update(); });
@@ -781,6 +813,13 @@ $("form").addEventListener("submit", (e) => {
     if (code === "whatsapp") { fieldErr("wa", "e_wa", "e_wa"); return fail("e_fix"); }
     if (code === "pay") { setErr("e_pay", "e_pay"); return fail("e_fix"); }
     if (code === "item" || code === "items") { loadConfig(); setErr("e_lines", "e_line"); return fail("e_fix"); }
+    if (code === "stock") {
+      const list = Object.entries(res.left || {}).map(([k, n]) => { const [m, z] = k.split("|"); return `${t(m)} ${z} (${t("left_n", { n })})`; }).join(", ");
+      loadConfig();
+      $("e_lines").dataset.k = "e_stock"; $("e_lines").textContent = t("e_stock", { list });
+      return fail("e_fix");
+    }
+    if (code === "toomany") { btn.disabled = false; btn.textContent = t("send"); $("formErr").textContent = t("e_toomany", { name: CONFIG.contact.name }); return; }
     fail(code === "busy" ? "e_busy" : "e_send");
   }).catch(() => {
     if (attempt < 3) { attempt++; btn.textContent = t("retrying"); return setTimeout(send, 3000 * attempt); }
@@ -792,7 +831,7 @@ $("form").addEventListener("submit", (e) => {
 function success(order, res) {
   lastDone = { ref: res.ref, total: res.total, name: order.name, klass: order.class, whatsapp: order.whatsapp, payMethod: order.payMethod, items: order.items };
   store.set(LS_LAST, lastDone);
-  try { localStorage.removeItem(LS_DRAFT); } catch (e) {}
+  store.del(LS_DRAFT);
   sendKey = "";
   $("form").hidden = true;
   showDone(lastDone);
@@ -800,7 +839,7 @@ function success(order, res) {
 }
 
 function showDone(d) {
-  const note = `T-shirt ${d.name} ${d.ref}`, amount = kip(d.total), qr = d.payMethod === "qr";
+  const note = `T-shirt ${d.ref} ${d.name.split(" ")[0]}`.slice(0, 30), amount = kip(d.total), qr = d.payMethod === "qr";
   const qrCard = (src, name, file) => `<div class="qr"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="QR ${name}"></a><b>${name}</b>
     <a class="qrsave" href="${src}" download="${file}-${esc(d.ref)}.png">${t("qr_save")}</a></div>`;
   const wa = waLink(d);
@@ -838,7 +877,7 @@ function showDone(d) {
 function waLink(d) {
   const digits = CONFIG.contact.phone.replace(/\D/g, "");
   if (digits.length < 8) return "";
-  const lines = [`Bonjour, voici ma commande de T-shirts ${d.ref}`, `${d.name} (${d.klass})`]
+  const lines = [`Bonjour, voici ma commande de T-shirts ${d.ref}`, `${d.name} (${d.klass || ""})`]
     .concat(d.items.map(i => `- ${i.type} ${i.size} x${i.qty}`))
     .concat([`Total : ${kip(d.total)}`, `Paiement : ${d.payMethod === "qr" ? "QR" : "espèces"}`]);
   return "https://wa.me/" + digits + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -874,6 +913,7 @@ function proofBox(ref, whatsapp) {
     shrinkImage(f)
       .then(image => post({ action: "proof", ref, whatsapp, image }))
       .then(res => {
+        if (res && res.code === "toomany") { btn.hidden = true; msg.className = "proof-msg err"; msg.textContent = t("proof_max", { name: CONFIG.contact.name }); return; }
         if (!res || !res.ok) return fail();
         btn.hidden = true; msg.className = "proof-msg ok"; msg.textContent = t("proof_ok");
         if (lastTrack && lastTrack.ref === ref) lastTrack.proof = true;
@@ -908,7 +948,7 @@ function renderTrack(res) {
     <div>${esc(res.items || "")}${res.total ? " · " + kip(res.total) : ""}</div></div>`;
   if (res.pay === "qr" && res.status === "received") {
     if (res.proof) out.insertAdjacentHTML("beforeend", `<p class="proof-done">${t("proof_have")}</p>`);
-    else out.appendChild(proofBox(res.ref, $("tWa").value.trim()));
+    else if (res.proofsLeft !== 0) out.appendChild(proofBox(res.ref, $("tWa").value.trim()));
   }
 }
 function checkStatus() {
