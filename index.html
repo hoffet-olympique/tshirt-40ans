@@ -7,131 +7,144 @@
 <meta name="description" content="T-shirts du 40ème anniversaire du LFIV (1986–2026) — vendus par les élèves de Terminale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Noto+Sans+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Caveat+Brush&family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --beige:#efe6d2; --beige-2:#e4d8bd; --navy:#0b1f5c; --red:#7a1010; --white:#fff;
-    --ink:#1a1f2e; --muted:#5b6070; --ok:#1d6b3a; --radius:16px;
+    --red:#e23a3a; --red-d:#a91f25; --cream:#fbe6c9; --cream-2:#f0d3ad; --green:#5fa647; --green-d:#3d8530;
+    --white:#fff; --ink:#3a1c1c; --muted:#7a5c5c; --radius:20px;
+    --title:"Luckiest Guy","Noto Sans Lao",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--beige);color:var(--ink);
-    font:500 16px/1.5 "Montserrat","Noto Sans Lao",system-ui,sans-serif}
+  body{margin:0;background:var(--red);color:var(--ink);
+    font:500 16px/1.5 "Poppins","Noto Sans Lao",system-ui,sans-serif}
   img{max-width:100%;display:block}
   .wrap{max-width:960px;margin:0 auto;padding:0 16px}
 
   /* top bar + language switcher */
-  .bar{background:var(--navy);color:var(--white)}
-  .bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:12px}
-  .bar small{font-weight:700;letter-spacing:.04em;opacity:.85}
+  .bar{color:var(--cream)}
+  .bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px}
+  .bar small{font-weight:600;letter-spacing:.04em}
   .langs{display:flex;gap:4px}
-  .langs button{font:inherit;font-weight:700;font-size:14px;color:var(--white);background:transparent;
-    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
-  .langs button[aria-pressed="true"]{background:var(--white);color:var(--navy);border-color:var(--white)}
+  .langs button{font:inherit;font-weight:700;font-size:14px;color:var(--cream);background:transparent;
+    border:2px solid rgba(251,230,201,.5);border-radius:999px;padding:4px 12px;min-height:36px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--cream);color:var(--red-d);border-color:var(--cream)}
 
-  /* header */
-  header.hero{background:var(--navy);color:var(--white);padding:28px 0 36px;border-bottom:8px solid var(--red)}
-  .hero h1{margin:0;font-weight:900;font-size:clamp(30px,8vw,52px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
-  .hero h1 span{color:#f3c9c9}
-  .hero p{margin:12px 0 0;max-width:38ch;font-size:17px;opacity:.92}
-  .years{display:inline-block;margin-bottom:12px;background:var(--red);color:var(--white);font-weight:800;
-    border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.06em}
+  /* header (poster style) */
+  header.hero{color:var(--cream);padding:8px 0 28px}
+  .years{display:inline-block;margin-bottom:10px;background:var(--cream);color:var(--red-d);font-weight:700;
+    border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.04em}
+  .hero h1{margin:0;font:400 clamp(40px,11vw,76px)/.95 var(--title);text-transform:uppercase;letter-spacing:.01em}
+  .hero h1 span{display:inline-block;color:var(--green);font-family:"Caveat Brush","Noto Sans Lao",cursive;
+    font-size:1.35em;transform:rotate(-4deg);margin:0 .08em;line-height:.9;
+    text-shadow:0 3px 0 rgba(0,0,0,.12)}
+  .hero p{margin:16px 0 0;max-width:40ch;font-size:17px;font-weight:600}
+  .checks{height:56px;background:conic-gradient(var(--cream) 25%,var(--red) 0 50%,var(--cream) 0 75%,var(--red) 0) 0 0/56px 56px}
 
-  main{padding:24px 0 48px;display:grid;gap:20px}
-  .card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:0 1px 0 rgba(11,31,92,.08)}
-  h2{margin:0 0 14px;font-weight:900;font-size:24px;line-height:1.1;text-transform:uppercase;color:var(--navy);letter-spacing:-.01em}
-  h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;
-    background:var(--red);color:var(--white);font-size:16px;vertical-align:3px}
+  main{padding:28px 0 40px;display:grid;gap:20px}
+  .card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:0 6px 0 rgba(120,20,20,.25)}
+  h2{margin:0 0 16px;font:400 28px/1 var(--title);text-transform:uppercase;color:var(--red-d);letter-spacing:.01em}
+  h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:50%;
+    background:var(--green);color:var(--white);font-size:20px;vertical-align:2px;padding-top:3px}
 
   /* product */
-  .gallery .main{background:var(--white);border:2px solid var(--beige-2);border-radius:14px;overflow:hidden;
-    aspect-ratio:1/1;display:grid;place-items:center}
-  .gallery .main img{width:100%;height:100%;object-fit:contain;padding:8px}
+  .gallery .main{background:var(--red);border-radius:16px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}
+  .gallery .main img{width:100%;height:100%;object-fit:contain}
+  .gallery .main img.detail{background:var(--white)}
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-  .thumbs button{padding:4px 4px 6px;border:2px solid var(--beige-2);border-radius:10px;background:var(--white);cursor:pointer;font:inherit}
-  .thumbs button img{aspect-ratio:1;width:100%;object-fit:contain;border-radius:6px}
-  .thumbs button span{display:block;margin-top:4px;font-size:11px;line-height:1.2;font-weight:700;color:var(--navy)}
-  .thumbs button[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-  .cap{margin:10px 2px 0;font-weight:600;font-size:15px;color:var(--navy)}
+  .thumbs button{padding:4px 4px 6px;border:2px solid var(--cream-2);border-radius:12px;background:var(--cream);cursor:pointer;font:inherit}
+  .thumbs button img{aspect-ratio:1;width:100%;object-fit:contain;border-radius:8px;background:var(--white)}
+  .thumbs button span{display:block;margin-top:4px;font-size:11px;line-height:1.2;font-weight:700;color:var(--red-d)}
+  .thumbs button[aria-pressed="true"]{border-color:var(--green-d);box-shadow:0 0 0 2px var(--green-d)}
+  .cap{margin:10px 2px 0;font-weight:600;font-size:15px;color:var(--ink)}
   .prices{display:grid;gap:12px;margin-top:16px}
-  .price{border:2px solid var(--navy);border-radius:12px;padding:12px 14px}
+  .price{background:var(--cream);border-radius:16px;padding:14px 16px}
   .price .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .price b{font-size:18px;color:var(--navy);text-transform:uppercase;font-weight:800}
-  .price .amt{font-size:20px;font-weight:900;color:var(--red);white-space:nowrap}
-  .sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .sizes span{border:1px solid var(--navy);border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px;color:var(--navy)}
+  .price b{font:400 22px/1 var(--title);color:var(--red-d);text-transform:uppercase}
+  .price .amt{font:400 28px/1 var(--title);color:var(--green-d);white-space:nowrap}
+  .sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .sizes span{background:var(--white);border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px;color:var(--red-d)}
 
   /* form */
-  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--navy)}
+  label,.lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--red-d)}
   .field{margin-bottom:14px}
-  input[type=text],input[type=tel],select{width:100%;font:inherit;font-size:16px;padding:12px;min-height:48px;
-    border:2px solid #c9c2b0;border-radius:10px;background:var(--white);color:var(--ink)}
-  input:focus,select:focus,button:focus-visible{outline:3px solid #8aa0e0;outline-offset:1px}
-  select:disabled{background:#f3f1ec;color:#999}
-  .invalid input,.invalid select,input.invalid,select.invalid{border-color:var(--red)}
-  .err{color:var(--red);font-size:14px;font-weight:700;margin-top:4px;min-height:0}
+  input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px;min-height:48px;
+    border:2px solid var(--cream-2);border-radius:12px;background:var(--white);color:var(--ink)}
+  input:focus,button:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+  input.invalid{border-color:var(--red)}
+  .err{color:var(--red-d);font-size:14px;font-weight:700;margin-top:4px}
   .err:empty{display:none}
 
+  /* order lines: tap buttons, no dropdowns */
   .lines{display:grid;gap:10px;margin-bottom:10px}
-  .line{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end;
-    background:var(--beige);border-radius:12px;padding:10px}
-  .line label{font-size:12px;margin-bottom:4px}
-  .line .c-ty{grid-column:1/-1}
-  .line .sub{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
-  .line .sub b{color:var(--navy)}
-  .rm{width:44px;height:48px;border:0;border-radius:10px;background:var(--white);color:var(--red);
-    font-size:22px;font-weight:800;cursor:pointer}
-  .rm:disabled{opacity:.3;cursor:default}
-  .add{font:inherit;font-weight:800;color:var(--navy);background:transparent;border:2px dashed var(--navy);
-    border-radius:10px;width:100%;min-height:48px;cursor:pointer}
+  .line{background:var(--cream);border-radius:14px;padding:12px}
+  .lh{display:flex;justify-content:space-between;align-items:center;font:400 18px/1 var(--title);color:var(--red-d);padding-top:3px}
+  .line .lab{font-size:12px;margin:12px 0 6px}
+  .seg{display:flex;border:2px solid var(--cream-2);border-radius:12px;overflow:hidden;background:var(--white)}
+  .seg button{flex:1 1 0;min-width:0;min-height:46px;border:0;border-left:1px solid var(--cream-2);background:var(--white);
+    font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;padding:6px 4px;line-height:1.2}
+  .seg button:first-child{border-left:0}
+  .seg-sz button{font-size:14px;padding:6px 0;letter-spacing:-.02em}
+  .seg button small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:var(--red);color:var(--white)}
+  .seg button[aria-pressed="true"] small{color:var(--cream)}
+  .seg.invalid{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .qrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .stepper{display:inline-flex;align-items:center;border:2px solid var(--cream-2);border-radius:12px;background:var(--white);overflow:hidden}
+  .stepper button{width:46px;height:44px;border:0;background:var(--white);font:700 22px/1 "Poppins",sans-serif;color:var(--red-d);cursor:pointer}
+  .stepper button:disabled{opacity:.3;cursor:default}
+  .stepper output{min-width:34px;text-align:center;font-weight:800;font-size:18px}
+  .line .sub{text-align:right;font-size:13px;color:var(--muted)}
+  .line .sub b{display:block;font-size:18px;color:var(--green-d)}
+  .rm{width:36px;height:36px;border:0;border-radius:10px;background:var(--white);color:var(--red-d);
+    font-size:20px;font-weight:800;cursor:pointer}
+  .rm:disabled{visibility:hidden}
+  .add{font:inherit;font-weight:700;color:var(--red-d);background:transparent;border:2px dashed var(--red);
+    border-radius:12px;width:100%;min-height:48px;cursor:pointer}
 
-  .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;padding:14px 16px;
-    background:var(--navy);color:var(--white);border-radius:12px}
-  .total span{font-weight:700;text-transform:uppercase}
-  .total output{font-size:26px;font-weight:900}
+  .total{display:flex;justify-content:space-between;align-items:center;margin:18px 0 14px;padding:14px 18px;
+    background:var(--green-d);color:var(--white);border-radius:14px}
+  .total span{font:400 20px/1 var(--title);text-transform:uppercase}
+  .total output{font:400 30px/1 var(--title)}
 
   .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
-  .check input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--red)}
-  .submit{margin-top:16px;width:100%;min-height:54px;font:inherit;font-size:18px;font-weight:900;text-transform:uppercase;
-    color:var(--white);background:var(--red);border:0;border-radius:12px;cursor:pointer}
+  .check input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--green-d)}
+  .submit{margin-top:16px;width:100%;min-height:58px;font:400 22px/1 var(--title);text-transform:uppercase;padding-top:4px;
+    color:var(--cream);background:var(--red);border:0;border-radius:14px;cursor:pointer;box-shadow:0 4px 0 var(--red-d)}
   .submit:disabled{opacity:.55;cursor:default}
-  .formerr{color:var(--red);font-weight:700;margin-top:10px}
+  .formerr{color:var(--red-d);font-weight:700;margin-top:10px}
   .formerr:empty{display:none}
 
-  .confirm{border:3px solid var(--ok);border-radius:12px;padding:16px;background:#f2faf4}
-  .confirm h3{margin:0 0 8px;color:var(--ok);font-size:20px;font-weight:900}
+  .confirm{border:3px solid var(--green-d);border-radius:14px;padding:16px;background:#f1f8ee}
+  .confirm h3{margin:0 0 8px;color:var(--green-d);font:400 24px/1.1 var(--title)}
   .confirm ul{margin:8px 0;padding-left:20px}
-  .confirm .warn{color:var(--red);font-weight:700}
+  .confirm .warn{color:var(--red-d);font-weight:700}
 
   /* payment */
   .qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .qr{background:var(--beige);border-radius:12px;padding:10px;text-align:center}
-  .qr img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--white);border-radius:8px}
-  .qr .ph{aspect-ratio:1;display:grid;place-items:center;border:2px dashed var(--navy);border-radius:8px;
-    color:var(--navy);font-weight:700;font-size:13px;padding:8px;background:var(--white)}
-  .qr b{display:block;margin-top:6px;color:var(--navy);font-size:14px}
-  .rule{margin-top:14px;background:var(--red);color:var(--white);border-radius:12px;padding:14px 16px;font-weight:700}
-  .rule code{display:inline-block;margin-top:4px;background:var(--white);color:var(--red);border-radius:6px;
-    padding:2px 8px;font:800 17px "Montserrat","Noto Sans Lao",sans-serif}
+  .qr{background:var(--cream);border-radius:14px;padding:10px;text-align:center}
+  .qr img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--white);border-radius:10px}
+  .qr .ph{aspect-ratio:1;display:grid;place-items:center;border:2px dashed var(--red);border-radius:10px;
+    color:var(--red-d);font-weight:700;font-size:13px;padding:8px;background:var(--white)}
+  .qr b{display:block;margin-top:6px;color:var(--red-d);font-size:14px}
+  .rule{margin-top:14px;background:var(--green-d);color:var(--white);border-radius:14px;padding:14px 16px;font-weight:700}
+  .rule code{display:inline-block;margin-top:6px;background:var(--cream);color:var(--red-d);border-radius:8px;
+    padding:2px 10px;font:700 17px "Poppins","Noto Sans Lao",sans-serif}
   .steps{margin:14px 0 0;padding-left:20px}
   .steps li{margin-bottom:6px}
 
   /* contact */
   .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-  .contact .who b{display:block;font-size:20px;color:var(--navy)}
+  .contact .who b{display:block;font:400 26px/1.1 var(--title);color:var(--red-d)}
   .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;
-    border-radius:999px;background:#1f8f4d;color:var(--white);font-weight:800;text-decoration:none}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 32px}
+    border-radius:999px;background:var(--green-d);color:var(--white);font-weight:700;text-decoration:none}
+  footer{text-align:center;color:var(--cream);font-size:13px;padding:0 16px 32px}
 
   @media (min-width:720px){
     .card{padding:28px}
     .product{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
     .prices{margin-top:0}
-    .qrs{max-width:520px}
-  }
-  @media (min-width:560px){
-    .line{grid-template-columns:1.5fr 1fr 90px 44px}
-    .line .c-ty{grid-column:auto}
+    .qrs{max-width:560px}
   }
 </style>
 </head>
@@ -155,6 +168,7 @@
     <p data-i18n="subtitle"></p>
   </div>
 </header>
+<div class="checks" aria-hidden="true"></div>
 
 <main class="wrap">
 
@@ -247,8 +261,8 @@ const CONFIG = {
     frontDetail: "img/front-detail.png",
     back: "img/back.png",
     backDetail: "img/back-detail.png",
-    qrBfl: "",                   // e.g. "img/qr-bfl.png"
-    qrOnepay: ""                 // e.g. "img/qr-onepay.png"
+    qrBfl: "img/qr-bfl.png",
+    qrOnepay: "img/qr-onepay.png"
   },
   contact: { name: "Jonathan", phone: "+856 20 54 646 650", wa: "https://wa.me/8562054646650" }
 };
@@ -268,8 +282,8 @@ const T = {
     Enfant: "Enfant", Adulte: "Adulte", sizes: "Tailles",
     h_order: "Commander",
     f_name: "Nom et prénom", f_class: "Classe (ou « parent / personnel »)", f_wa: "Numéro WhatsApp",
-    f_shirts: "Vos T-shirts", type: "Type", size: "Taille", qty: "Qté", choose: "Choisir",
-    add: "+ Ajouter un T-shirt", remove: "Retirer cette ligne", line_total: "Sous-total",
+    f_shirts: "Vos T-shirts", type: "Type", size: "Taille", qty: "Qté",
+    item: "T-shirt", add: "+ Ajouter un T-shirt", remove: "Retirer cette ligne", line_total: "Sous-total",
     total: "Total", paid_box: "J'ai payé avec la note : « T-shirt + mon nom »",
     send: "Envoyer la commande", sending: "Envoi…",
     e_required: "Ce champ est obligatoire.", e_wa: "Numéro WhatsApp invalide (8 chiffres minimum).",
@@ -300,8 +314,8 @@ const T = {
     Enfant: "ເດັກນ້ອຍ", Adulte: "ຜູ້ໃຫຍ່", sizes: "ຂະໜາດ",
     h_order: "ສັ່ງຊື້",
     f_name: "ຊື່ ແລະ ນາມສະກຸນ", f_class: "ຫ້ອງຮຽນ (ຫຼື « ຜູ້ປົກຄອງ / ພະນັກງານ »)", f_wa: "ເບີ WhatsApp",
-    f_shirts: "ເສື້ອຂອງທ່ານ", type: "ປະເພດ", size: "ຂະໜາດ", qty: "ຈຳນວນ", choose: "ເລືອກ",
-    add: "+ ເພີ່ມເສື້ອ", remove: "ລຶບແຖວນີ້", line_total: "ລວມ",
+    f_shirts: "ເສື້ອຂອງທ່ານ", type: "ປະເພດ", size: "ຂະໜາດ", qty: "ຈຳນວນ",
+    item: "ເສື້ອ", add: "+ ເພີ່ມເສື້ອ", remove: "ລຶບແຖວນີ້", line_total: "ລວມ",
     total: "ລວມທັງໝົດ", paid_box: "ຂ້ອຍໄດ້ຈ່າຍແລ້ວ ພ້ອມໝາຍເຫດ: « T-shirt + ຊື່ຂອງຂ້ອຍ »",
     send: "ສົ່ງຄຳສັ່ງຊື້", sending: "ກຳລັງສົ່ງ…",
     e_required: "ກະລຸນາຕື່ມຂໍ້ມູນນີ້.", e_wa: "ເບີ WhatsApp ບໍ່ຖືກຕ້ອງ (ຢ່າງໜ້ອຍ 8 ຕົວເລກ).",
@@ -332,8 +346,8 @@ const T = {
     Enfant: "Kids", Adulte: "Adult", sizes: "Sizes",
     h_order: "Order",
     f_name: "Full name", f_class: "Class (or “parent / staff”)", f_wa: "WhatsApp number",
-    f_shirts: "Your T-shirts", type: "Type", size: "Size", qty: "Qty", choose: "Choose",
-    add: "+ Add a shirt", remove: "Remove this line", line_total: "Subtotal",
+    f_shirts: "Your T-shirts", type: "Type", size: "Size", qty: "Qty",
+    item: "Shirt", add: "+ Add a shirt", remove: "Remove this line", line_total: "Subtotal",
     total: "Total", paid_box: "I have paid with the note: “T-shirt + my name”",
     send: "Send order", sending: "Sending…",
     e_required: "This field is required.", e_wa: "Invalid WhatsApp number (at least 8 digits).",
@@ -371,12 +385,12 @@ function renderStatic() {
     `<div class="price"><div class="row"><b>${t(k)}</b><span class="amt">${kip(v.price)}</span></div>
      <div class="sizes" aria-label="${t("sizes")}">${v.sizes.map(s => `<span>${s}</span>`).join("")}</div></div>`).join("");
 
-  const qr = (src, name) => `<div class="qr">${src ? `<img src="${src}" alt="QR ${name}">` : `<div class="ph">${t("qr_missing")}</div>`}<b>${name}</b></div>`;
+  const qr = (src, name) => `<div class="qr">${src ? `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="QR ${name}"></a>` : `<div class="ph">${t("qr_missing")}</div>`}<b>${name}</b></div>`;
   $("qrs").innerHTML = qr(CONFIG.images.qrBfl, "LYCEE HOFFET-APE · BFL") + qr(CONFIG.images.qrOnepay, "OnePay");
 
   $("classList").innerHTML = `<option value="${t("class_other")}">`;
   document.querySelectorAll(".err[data-k]").forEach(el => el.textContent = t(el.dataset.k));
-  document.querySelectorAll(".line").forEach(renderLineLabels);
+  document.querySelectorAll(".line").forEach(renderLine);
   if (lastOrder) showConfirm(lastOrder);
 }
 
@@ -391,6 +405,7 @@ let view = 0;
 function renderGallery() {
   const v = VIEWS[view];
   $("mainImg").src = CONFIG.images[v.img];
+  $("mainImg").className = /Detail$/.test(v.img) ? "detail" : "";
   $("mainImg").alt = t(v.label);
   $("cap").textContent = t(v.cap);
   $("thumbs").innerHTML = VIEWS.map((w, i) =>
@@ -406,49 +421,60 @@ function addLine() {
   if ($("lines").children.length >= CONFIG.maxLines) return;
   const div = document.createElement("div");
   div.className = "line";
-  const id = Math.random().toString(36).slice(2, 7);
-  div.innerHTML = `
-    <div class="c-ty"><label for="ty${id}" data-l="type"></label><select id="ty${id}" class="ty"></select></div>
-    <div><label for="sz${id}" data-l="size"></label><select id="sz${id}" class="sz" disabled></select></div>
-    <div class="q"><label for="qt${id}" data-l="qty"></label><select id="qt${id}" class="qt">
-      ${Array.from({ length: CONFIG.maxQty }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></div>
-    <button type="button" class="rm">×</button>
-    <div class="sub"><span data-l="line_total"></span><b class="lt">—</b></div>`;
+  div.dataset.type = ""; div.dataset.size = ""; div.dataset.qty = "1";
   $("lines").appendChild(div);
-  const ty = div.querySelector(".ty"), sz = div.querySelector(".sz");
-  ty.addEventListener("change", () => { fillSizes(div); update(); });
-  sz.addEventListener("change", update);
-  div.querySelector(".qt").addEventListener("change", update);
-  div.querySelector(".rm").addEventListener("click", () => { div.remove(); update(); });
-  renderLineLabels(div);
+  renderLine(div);
   update();
 }
 
-function renderLineLabels(div) {
-  div.querySelectorAll("[data-l]").forEach(el => el.textContent = t(el.dataset.l));
-  div.querySelector(".rm").setAttribute("aria-label", t("remove"));
-  const ty = div.querySelector(".ty"), cur = ty.value;
-  ty.innerHTML = `<option value="">${t("choose")}</option>` +
-    Object.keys(CONFIG.types).map(k => `<option value="${k}">${t(k)} · ${kip(CONFIG.types[k].price)}</option>`).join("");
-  ty.value = cur;
-  fillSizes(div);
+// Tap buttons only. Sizes come from the chosen type, so an invalid size can't be picked.
+function renderLine(div) {
+  const n = [...$("lines").children].indexOf(div) + 1;
+  const { type, size } = div.dataset, qty = +div.dataset.qty;
+  const sizes = CONFIG.types[type]?.sizes || [];
+  const btn = (act, val, on, html) => `<button type="button" data-act="${act}" data-v="${val}" aria-pressed="${on}">${html}</button>`;
+  div.innerHTML = `
+    <div class="lh"><span>${t("item")} ${n}</span><button type="button" class="rm" data-act="rm" aria-label="${t("remove")}">×</button></div>
+    <div class="lab">${t("type")}</div>
+    <div class="seg seg-ty" role="group" aria-label="${t("type")}">${Object.keys(CONFIG.types).map(k =>
+      btn("type", k, k === type, `${t(k)}<small>${kip(CONFIG.types[k].price)}</small>`)).join("")}</div>
+    ${type ? `<div class="lab">${t("size")}</div>
+    <div class="seg seg-sz" role="group" aria-label="${t("size")}">${sizes.map(s => btn("size", s, s === size, s)).join("")}</div>` : ""}
+    <div class="qrow">
+      <div><div class="lab">${t("qty")}</div>
+        <div class="stepper"><button type="button" data-act="minus" aria-label="−1" ${qty <= 1 ? "disabled" : ""}>−</button><output>${qty}</output><button type="button" data-act="plus" aria-label="+1" ${qty >= CONFIG.maxQty ? "disabled" : ""}>+</button></div></div>
+      <div class="sub"><span>${t("line_total")}</span><b class="lt">—</b></div>
+    </div>`;
 }
 
-// Only the sizes of the chosen type are offered, so an invalid size can't be picked.
-function fillSizes(div) {
-  const type = div.querySelector(".ty").value, sz = div.querySelector(".sz"), cur = sz.value;
-  const sizes = CONFIG.types[type]?.sizes || [];
-  sz.innerHTML = `<option value="">${type ? t("choose") : "—"}</option>` + sizes.map(s => `<option>${s}</option>`).join("");
-  sz.disabled = !type;
-  sz.value = sizes.includes(cur) ? cur : "";
-}
+$("lines").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const div = b.closest(".line"), d = div.dataset;
+  switch (b.dataset.act) {
+    case "type":
+      d.type = b.dataset.v;
+      if (!CONFIG.types[d.type].sizes.includes(d.size)) d.size = "";
+      break;
+    case "size": d.size = b.dataset.v; break;
+    case "minus": d.qty = Math.max(1, +d.qty - 1); break;
+    case "plus": d.qty = Math.min(CONFIG.maxQty, +d.qty + 1); break;
+    case "rm":
+      div.remove();
+      document.querySelectorAll(".line").forEach(renderLine); // renumber
+      update();
+      return;
+  }
+  renderLine(div);
+  update();
+});
 
 function readItems() {
   return [...document.querySelectorAll(".line")].map(div => ({
     el: div,
-    type: div.querySelector(".ty").value,
-    size: div.querySelector(".sz").value,
-    qty: parseInt(div.querySelector(".qt").value, 10) || 0
+    type: div.dataset.type,
+    size: div.dataset.size,
+    qty: parseInt(div.dataset.qty, 10) || 0
   }));
 }
 const validItem = (i) => CONFIG.types[i.type] && CONFIG.types[i.type].sizes.includes(i.size) && i.qty >= 1 && i.qty <= CONFIG.maxQty;
@@ -494,8 +520,8 @@ function validateLines() {
   let lineBad = false;
   items.forEach(i => {
     const bad = !validItem(i);
-    i.el.querySelector(".ty").classList.toggle("invalid", bad && !i.type);
-    i.el.querySelector(".sz").classList.toggle("invalid", bad && !!i.type && !i.size);
+    i.el.querySelector(".seg-ty").classList.toggle("invalid", bad && !i.type);
+    i.el.querySelector(".seg-sz")?.classList.toggle("invalid", bad && !!i.type && !i.size);
     if (bad) lineBad = true;
   });
   setErr("e_lines", items.length === 0 ? "e_none" : lineBad ? "e_line" : null);
