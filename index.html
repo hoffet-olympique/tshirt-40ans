@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-shirts 40 ans du LFIV</title>
+<meta name="description" content="T-shirts du 40ème anniversaire du LFIV (1986–2026) — vendus par les élèves de Terminale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Noto+Sans+Lao:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --beige:#efe6d2; --beige-2:#e4d8bd; --navy:#0b1f5c; --red:#7a1010; --white:#fff;
+    --ink:#1a1f2e; --muted:#5b6070; --ok:#1d6b3a; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--beige);color:var(--ink);
+    font:500 16px/1.5 "Montserrat","Noto Sans Lao",system-ui,sans-serif}
+  img{max-width:100%;display:block}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+
+  /* top bar + language switcher */
+  .bar{background:var(--navy);color:var(--white)}
+  .bar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:12px}
+  .bar small{font-weight:700;letter-spacing:.04em;opacity:.85}
+  .langs{display:flex;gap:4px}
+  .langs button{font:inherit;font-weight:700;font-size:14px;color:var(--white);background:transparent;
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--white);color:var(--navy);border-color:var(--white)}
+
+  /* header */
+  header.hero{background:var(--navy);color:var(--white);padding:28px 0 36px;border-bottom:8px solid var(--red)}
+  .hero h1{margin:0;font-weight:900;font-size:clamp(30px,8vw,52px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase}
+  .hero h1 span{color:#f3c9c9}
+  .hero p{margin:12px 0 0;max-width:38ch;font-size:17px;opacity:.92}
+  .years{display:inline-block;margin-bottom:12px;background:var(--red);color:var(--white);font-weight:800;
+    border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.06em}
+
+  main{padding:24px 0 48px;display:grid;gap:20px}
+  .card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:0 1px 0 rgba(11,31,92,.08)}
+  h2{margin:0 0 14px;font-weight:900;font-size:24px;line-height:1.1;text-transform:uppercase;color:var(--navy);letter-spacing:-.01em}
+  h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;
+    background:var(--red);color:var(--white);font-size:16px;vertical-align:3px}
+
+  /* product */
+  .views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  figure{margin:0;background:var(--beige);border-radius:12px;padding:8px}
+  figure img{border-radius:8px;background:var(--white);aspect-ratio:465/500;object-fit:contain;width:100%}
+  figcaption{text-align:center;font-weight:700;font-size:14px;color:var(--navy);padding-top:6px}
+  .prices{display:grid;gap:12px;margin-top:16px}
+  .price{border:2px solid var(--navy);border-radius:12px;padding:12px 14px}
+  .price .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price b{font-size:18px;color:var(--navy);text-transform:uppercase;font-weight:800}
+  .price .amt{font-size:20px;font-weight:900;color:var(--red);white-space:nowrap}
+  .sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sizes span{border:1px solid var(--navy);border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px;color:var(--navy)}
+
+  /* form */
+  label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--navy)}
+  .field{margin-bottom:14px}
+  input[type=text],input[type=tel],select{width:100%;font:inherit;font-size:16px;padding:12px;min-height:48px;
+    border:2px solid #c9c2b0;border-radius:10px;background:var(--white);color:var(--ink)}
+  input:focus,select:focus,button:focus-visible{outline:3px solid #8aa0e0;outline-offset:1px}
+  select:disabled{background:#f3f1ec;color:#999}
+  .invalid input,.invalid select,input.invalid,select.invalid{border-color:var(--red)}
+  .err{color:var(--red);font-size:14px;font-weight:700;margin-top:4px;min-height:0}
+  .err:empty{display:none}
+
+  .lines{display:grid;gap:10px;margin-bottom:10px}
+  .line{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end;
+    background:var(--beige);border-radius:12px;padding:10px}
+  .line label{font-size:12px;margin-bottom:4px}
+  .line .c-ty{grid-column:1/-1}
+  .line .sub{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+  .line .sub b{color:var(--navy)}
+  .rm{width:44px;height:48px;border:0;border-radius:10px;background:var(--white);color:var(--red);
+    font-size:22px;font-weight:800;cursor:pointer}
+  .rm:disabled{opacity:.3;cursor:default}
+  .add{font:inherit;font-weight:800;color:var(--navy);background:transparent;border:2px dashed var(--navy);
+    border-radius:10px;width:100%;min-height:48px;cursor:pointer}
+
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 14px;padding:14px 16px;
+    background:var(--navy);color:var(--white);border-radius:12px}
+  .total span{font-weight:700;text-transform:uppercase}
+  .total output{font-size:26px;font-weight:900}
+
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
+  .check input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--red)}
+  .submit{margin-top:16px;width:100%;min-height:54px;font:inherit;font-size:18px;font-weight:900;text-transform:uppercase;
+    color:var(--white);background:var(--red);border:0;border-radius:12px;cursor:pointer}
+  .submit:disabled{opacity:.55;cursor:default}
+  .formerr{color:var(--red);font-weight:700;margin-top:10px}
+  .formerr:empty{display:none}
+
+  .confirm{border:3px solid var(--ok);border-radius:12px;padding:16px;background:#f2faf4}
+  .confirm h3{margin:0 0 8px;color:var(--ok);font-size:20px;font-weight:900}
+  .confirm ul{margin:8px 0;padding-left:20px}
+  .confirm .warn{color:var(--red);font-weight:700}
+
+  /* payment */
+  .qrs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .qr{background:var(--beige);border-radius:12px;padding:10px;text-align:center}
+  .qr img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--white);border-radius:8px}
+  .qr .ph{aspect-ratio:1;display:grid;place-items:center;border:2px dashed var(--navy);border-radius:8px;
+    color:var(--navy);font-weight:700;font-size:13px;padding:8px;background:var(--white)}
+  .qr b{display:block;margin-top:6px;color:var(--navy);font-size:14px}
+  .rule{margin-top:14px;background:var(--red);color:var(--white);border-radius:12px;padding:14px 16px;font-weight:700}
+  .rule code{display:inline-block;margin-top:4px;background:var(--white);color:var(--red);border-radius:6px;
+    padding:2px 8px;font:800 17px "Montserrat","Noto Sans Lao",sans-serif}
+  .steps{margin:14px 0 0;padding-left:20px}
+  .steps li{margin-bottom:6px}
+
+  /* contact */
+  .contact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .contact .who b{display:block;font-size:20px;color:var(--navy)}
+  .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;
+    border-radius:999px;background:#1f8f4d;color:var(--white);font-weight:800;text-decoration:none}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 32px}
+
+  @media (min-width:720px){
+    .card{padding:28px}
+    .product{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+    .prices{margin-top:0}
+    .qrs{max-width:520px}
+  }
+  @media (min-width:560px){
+    .line{grid-template-columns:1.5fr 1fr 90px 44px}
+    .line .c-ty{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <small>LFIV · 1986–2026</small>
+    <div class="langs" role="group" aria-label="Langue / ພາສາ / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="lo" aria-pressed="false" lang="lo">ລາວ</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="years" data-i18n="years"></div>
+    <h1 data-i18n-html="title"></h1>
+    <p data-i18n="subtitle"></p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Product -->
+  <section class="card" id="produit">
+    <h2><span class="n">1</span><span data-i18n="h_product"></span></h2>
+    <div class="product">
+      <div class="views">
+        <figure><img id="imgFront" alt=""><figcaption data-i18n="front"></figcaption></figure>
+        <figure><img id="imgBack" alt=""><figcaption data-i18n="back"></figcaption></figure>
+      </div>
+      <div class="prices" id="prices"></div>
+    </div>
+  </section>
+
+  <!-- 2. Order form -->
+  <section class="card" id="commande">
+    <h2><span class="n">2</span><span data-i18n="h_order"></span></h2>
+    <div id="confirm" hidden></div>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name" data-i18n="f_name"></label>
+        <input type="text" id="name" autocomplete="name" maxlength="80">
+        <div class="err" id="e_name"></div>
+      </div>
+      <div class="field">
+        <label for="klass" data-i18n="f_class"></label>
+        <input type="text" id="klass" maxlength="40" list="classList">
+        <datalist id="classList"></datalist>
+        <div class="err" id="e_klass"></div>
+      </div>
+      <div class="field">
+        <label for="wa" data-i18n="f_wa"></label>
+        <input type="tel" id="wa" autocomplete="tel" inputmode="tel" placeholder="020 xx xxx xxx" maxlength="20">
+        <div class="err" id="e_wa"></div>
+      </div>
+
+      <label data-i18n="f_shirts"></label>
+      <div class="lines" id="lines"></div>
+      <div class="err" id="e_lines"></div>
+      <button type="button" class="add" id="addLine" data-i18n="add"></button>
+
+      <div class="total"><span data-i18n="total"></span><output id="total">0 Kip</output></div>
+
+      <label class="check"><input type="checkbox" id="paid"><span data-i18n="paid_box"></span></label>
+
+      <button type="submit" class="submit" id="submit" data-i18n="send"></button>
+      <div class="formerr" id="formErr" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- 3. Payment -->
+  <section class="card" id="paiement">
+    <h2><span class="n">3</span><span data-i18n="h_pay"></span></h2>
+    <p data-i18n="pay_intro"></p>
+    <div class="qrs" id="qrs"></div>
+    <div class="rule"><span data-i18n="pay_note"></span><br><code data-i18n="note_value"></code></div>
+    <ol class="steps">
+      <li data-i18n="step1"></li>
+      <li data-i18n="step2"></li>
+      <li data-i18n="step3"></li>
+    </ol>
+  </section>
+
+  <!-- 4. Contact -->
+  <section class="card" id="contact">
+    <h2><span class="n">4</span><span data-i18n="h_contact"></span></h2>
+    <div class="contact">
+      <div class="who"><b id="cName"></b><span id="cPhone"></span></div>
+      <a class="wa" id="waBtn" target="_blank" rel="noopener"><span data-i18n="wa_btn"></span></a>
+    </div>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<script>
+/* ===== Edit prices, sizes, images and contact here ===== */
+const CONFIG = {
+  currency: "Kip",
+  types: {                       // key = name written in the sheet
+    Enfant: { price: 150000, sizes: ["S", "M", "L"] },
+    Adulte: { price: 250000, sizes: ["S", "M", "L", "XL", "XXL", "XXXL"] }
+  },
+  maxQty: 10,                    // per line
+  maxLines: 15,
+  images: {
+    front: "img/front.png",
+    back: "img/back.png",
+    qrBfl: "",                   // e.g. "img/qr-bfl.png"
+    qrOnepay: ""                 // e.g. "img/qr-onepay.png"
+  },
+  contact: { name: "Jonathan", phone: "+856 20 54 646 650", wa: "https://wa.me/8562054646650" }
+};
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3Prg9FeedXqp8FOxgI9e6ZN_eRbslfeqaUsYBBbRhazp91E16IYELQRYxL4e2LmM/exec";
+
+/* ===== Texts (FR · ລາວ · EN) ===== */
+const T = {
+  fr: {
+    years: "40ème anniversaire · 1986–2026",
+    title: "T-shirts <span>40 ans</span> du LFIV",
+    subtitle: "Commandez auprès des élèves de Terminale — les bénéfices leur sont reversés.",
+    h_product: "Le T-shirt", front: "Devant", back: "Dos",
+    Enfant: "Enfant", Adulte: "Adulte", sizes: "Tailles",
+    h_order: "Commander",
+    f_name: "Nom et prénom", f_class: "Classe (ou « parent / personnel »)", f_wa: "Numéro WhatsApp",
+    f_shirts: "Vos T-shirts", type: "Type", size: "Taille", qty: "Qté", choose: "Choisir",
+    add: "+ Ajouter un T-shirt", remove: "Retirer cette ligne", line_total: "Sous-total",
+    total: "Total", paid_box: "J'ai payé avec la note : « T-shirt + mon nom »",
+    send: "Envoyer la commande", sending: "Envoi…",
+    e_required: "Ce champ est obligatoire.", e_wa: "Numéro WhatsApp invalide (8 chiffres minimum).",
+    e_line: "Choisissez le type, la taille et la quantité de chaque T-shirt.", e_none: "Ajoutez au moins un T-shirt.",
+    e_fix: "Corrigez les champs en rouge.", e_send: "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
+    e_config: "Commandes en ligne pas encore ouvertes. Contactez Jonathan sur WhatsApp.",
+    ok_title: "Merci ! Commande envoyée.", ok_paid: "Payé : oui", ok_unpaid: "Payé : pas encore",
+    ok_pay_now: "Pensez à payer par QR avec la note « T-shirt + votre nom », puis montrez l'écran de paiement au vendeur.",
+    ok_show: "Montrez votre écran de paiement au vendeur pour recevoir votre T-shirt.",
+    h_pay: "Paiement", pay_intro: "Virement bancaire par QR LAPNet, sur l'un de ces deux comptes :",
+    qr_missing: "QR code à ajouter", pay_note: "Note du virement obligatoire :", note_value: "T-shirt + votre nom",
+    step1: "Scannez un des QR codes avec votre application bancaire.",
+    step2: "Écrivez la note « T-shirt + votre nom » et payez le montant total.",
+    step3: "Montrez votre écran de paiement à un vendeur de Terminale.",
+    h_contact: "Contact", wa_btn: "Écrire sur WhatsApp",
+    footer: "Lycée Français International de Vientiane Josué Hoffet · 40 ans · 1986–2026",
+    class_other: "parent / personnel"
+  },
+  lo: {
+    years: "ສະເຫຼີມສະຫຼອງ 40 ປີ · 1986–2026",
+    title: "ເສື້ອຍືດ <span>40 ປີ</span> LFIV",
+    subtitle: "ສັ່ງຊື້ນຳນັກຮຽນຊັ້ນ Terminale — ກຳໄລທັງໝົດມອບໃຫ້ນັກຮຽນ.",
+    h_product: "ເສື້ອຍືດ", front: "ດ້ານໜ້າ", back: "ດ້ານຫຼັງ",
+    Enfant: "ເດັກນ້ອຍ", Adulte: "ຜູ້ໃຫຍ່", sizes: "ຂະໜາດ",
+    h_order: "ສັ່ງຊື້",
+    f_name: "ຊື່ ແລະ ນາມສະກຸນ", f_class: "ຫ້ອງຮຽນ (ຫຼື « ຜູ້ປົກຄອງ / ພະນັກງານ »)", f_wa: "ເບີ WhatsApp",
+    f_shirts: "ເສື້ອຂອງທ່ານ", type: "ປະເພດ", size: "ຂະໜາດ", qty: "ຈຳນວນ", choose: "ເລືອກ",
+    add: "+ ເພີ່ມເສື້ອ", remove: "ລຶບແຖວນີ້", line_total: "ລວມ",
+    total: "ລວມທັງໝົດ", paid_box: "ຂ້ອຍໄດ້ຈ່າຍແລ້ວ ພ້ອມໝາຍເຫດ: « T-shirt + ຊື່ຂອງຂ້ອຍ »",
+    send: "ສົ່ງຄຳສັ່ງຊື້", sending: "ກຳລັງສົ່ງ…",
+    e_required: "ກະລຸນາຕື່ມຂໍ້ມູນນີ້.", e_wa: "ເບີ WhatsApp ບໍ່ຖືກຕ້ອງ (ຢ່າງໜ້ອຍ 8 ຕົວເລກ).",
+    e_line: "ກະລຸນາເລືອກປະເພດ, ຂະໜາດ ແລະ ຈຳນວນຂອງເສື້ອແຕ່ລະໂຕ.", e_none: "ກະລຸນາເພີ່ມເສື້ອຢ່າງໜ້ອຍ 1 ໂຕ.",
+    e_fix: "ກະລຸນາແກ້ໄຂຊ່ອງທີ່ເປັນສີແດງ.", e_send: "ສົ່ງບໍ່ສຳເລັດ. ກະລຸນາກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.",
+    e_config: "ຍັງບໍ່ທັນເປີດຮັບຄຳສັ່ງຊື້ອອນລາຍ. ກະລຸນາຕິດຕໍ່ Jonathan ທາງ WhatsApp.",
+    ok_title: "ຂອບໃຈ! ສົ່ງຄຳສັ່ງຊື້ແລ້ວ.", ok_paid: "ຈ່າຍແລ້ວ: ແມ່ນ", ok_unpaid: "ຈ່າຍແລ້ວ: ຍັງ",
+    ok_pay_now: "ຢ່າລືມຈ່າຍຜ່ານ QR ພ້ອມໝາຍເຫດ « T-shirt + ຊື່ຂອງທ່ານ », ແລ້ວສະແດງໜ້າຈໍການຈ່າຍເງິນໃຫ້ຜູ້ຂາຍ.",
+    ok_show: "ສະແດງໜ້າຈໍການຈ່າຍເງິນໃຫ້ຜູ້ຂາຍ ເພື່ອຮັບເສື້ອຂອງທ່ານ.",
+    h_pay: "ການຈ່າຍເງິນ", pay_intro: "ໂອນເງິນຜ່ານ QR LAPNet ເຂົ້າບັນຊີໃດໜຶ່ງລຸ່ມນີ້:",
+    qr_missing: "ຈະເພີ່ມ QR ໃນພາຍຫຼັງ", pay_note: "ໝາຍເຫດການໂອນ (ຈຳເປັນ):", note_value: "T-shirt + ຊື່ຂອງທ່ານ",
+    step1: "ສະແກນ QR ໃດໜຶ່ງດ້ວຍແອັບທະນາຄານຂອງທ່ານ.",
+    step2: "ຂຽນໝາຍເຫດ « T-shirt + ຊື່ຂອງທ່ານ » ແລ້ວຈ່າຍຕາມຍອດລວມ.",
+    step3: "ສະແດງໜ້າຈໍການຈ່າຍເງິນໃຫ້ນັກຮຽນ Terminale ຜູ້ຂາຍ.",
+    h_contact: "ຕິດຕໍ່", wa_btn: "ສົ່ງຂໍ້ຄວາມທາງ WhatsApp",
+    footer: "ໂຮງຮຽນຝຣັ່ງສາກົນວຽງຈັນ Josué Hoffet · 40 ປີ · 1986–2026",
+    class_other: "ຜູ້ປົກຄອງ / ພະນັກງານ"
+  },
+  en: {
+    years: "40th anniversary · 1986–2026",
+    title: "LFIV <span>40 years</span> T-shirts",
+    subtitle: "Order from the Terminale students — all profits go to them.",
+    h_product: "The T-shirt", front: "Front", back: "Back",
+    Enfant: "Kids", Adulte: "Adult", sizes: "Sizes",
+    h_order: "Order",
+    f_name: "Full name", f_class: "Class (or “parent / staff”)", f_wa: "WhatsApp number",
+    f_shirts: "Your T-shirts", type: "Type", size: "Size", qty: "Qty", choose: "Choose",
+    add: "+ Add a shirt", remove: "Remove this line", line_total: "Subtotal",
+    total: "Total", paid_box: "I have paid with the note: “T-shirt + my name”",
+    send: "Send order", sending: "Sending…",
+    e_required: "This field is required.", e_wa: "Invalid WhatsApp number (at least 8 digits).",
+    e_line: "Choose the type, size and quantity of each shirt.", e_none: "Add at least one shirt.",
+    e_fix: "Please fix the fields in red.", e_send: "Sending failed. Check your connection and try again.",
+    e_config: "Online orders are not open yet. Contact Jonathan on WhatsApp.",
+    ok_title: "Thank you! Order sent.", ok_paid: "Paid: yes", ok_unpaid: "Paid: not yet",
+    ok_pay_now: "Remember to pay by QR with the note “T-shirt + your name”, then show your payment screen to the seller.",
+    ok_show: "Show your payment screen to the seller to get your shirt.",
+    h_pay: "Payment", pay_intro: "Bank transfer with LAPNet QR, to either of these accounts:",
+    qr_missing: "QR code coming soon", pay_note: "Required transfer note:", note_value: "T-shirt + your name",
+    step1: "Scan one of the QR codes with your banking app.",
+    step2: "Write the note “T-shirt + your name” and pay the total.",
+    step3: "Show your payment screen to a Terminale seller.",
+    h_contact: "Contact", wa_btn: "Message on WhatsApp",
+    footer: "Lycée Français International de Vientiane Josué Hoffet · 40 years · 1986–2026",
+    class_other: "parent / staff"
+  }
+};
+
+let lang = "fr";
+const $ = (id) => document.getElementById(id);
+const t = (k) => T[lang][k] ?? T.fr[k] ?? k;
+const kip = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + CONFIG.currency;
+
+/* ----- static parts ----- */
+function renderStatic() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("imgFront").alt = t("front"); $("imgBack").alt = t("back");
+
+  $("prices").innerHTML = Object.entries(CONFIG.types).map(([k, v]) =>
+    `<div class="price"><div class="row"><b>${t(k)}</b><span class="amt">${kip(v.price)}</span></div>
+     <div class="sizes" aria-label="${t("sizes")}">${v.sizes.map(s => `<span>${s}</span>`).join("")}</div></div>`).join("");
+
+  const qr = (src, name) => `<div class="qr">${src ? `<img src="${src}" alt="QR ${name}">` : `<div class="ph">${t("qr_missing")}</div>`}<b>${name}</b></div>`;
+  $("qrs").innerHTML = qr(CONFIG.images.qrBfl, "LYCEE HOFFET-APE · BFL") + qr(CONFIG.images.qrOnepay, "OnePay");
+
+  $("classList").innerHTML = `<option value="${t("class_other")}">`;
+  document.querySelectorAll(".err[data-k]").forEach(el => el.textContent = t(el.dataset.k));
+  document.querySelectorAll(".line").forEach(renderLineLabels);
+  if (lastOrder) showConfirm(lastOrder);
+}
+
+/* ----- order lines ----- */
+function addLine() {
+  if ($("lines").children.length >= CONFIG.maxLines) return;
+  const div = document.createElement("div");
+  div.className = "line";
+  const id = Math.random().toString(36).slice(2, 7);
+  div.innerHTML = `
+    <div class="c-ty"><label for="ty${id}" data-l="type"></label><select id="ty${id}" class="ty"></select></div>
+    <div><label for="sz${id}" data-l="size"></label><select id="sz${id}" class="sz" disabled></select></div>
+    <div class="q"><label for="qt${id}" data-l="qty"></label><select id="qt${id}" class="qt">
+      ${Array.from({ length: CONFIG.maxQty }, (_, i) => `<option>${i + 1}</option>`).join("")}</select></div>
+    <button type="button" class="rm">×</button>
+    <div class="sub"><span data-l="line_total"></span><b class="lt">—</b></div>`;
+  $("lines").appendChild(div);
+  const ty = div.querySelector(".ty"), sz = div.querySelector(".sz");
+  ty.addEventListener("change", () => { fillSizes(div); update(); });
+  sz.addEventListener("change", update);
+  div.querySelector(".qt").addEventListener("change", update);
+  div.querySelector(".rm").addEventListener("click", () => { div.remove(); update(); });
+  renderLineLabels(div);
+  update();
+}
+
+function renderLineLabels(div) {
+  div.querySelectorAll("[data-l]").forEach(el => el.textContent = t(el.dataset.l));
+  div.querySelector(".rm").setAttribute("aria-label", t("remove"));
+  const ty = div.querySelector(".ty"), cur = ty.value;
+  ty.innerHTML = `<option value="">${t("choose")}</option>` +
+    Object.keys(CONFIG.types).map(k => `<option value="${k}">${t(k)} · ${kip(CONFIG.types[k].price)}</option>`).join("");
+  ty.value = cur;
+  fillSizes(div);
+}
+
+// Only the sizes of the chosen type are offered, so an invalid size can't be picked.
+function fillSizes(div) {
+  const type = div.querySelector(".ty").value, sz = div.querySelector(".sz"), cur = sz.value;
+  const sizes = CONFIG.types[type]?.sizes || [];
+  sz.innerHTML = `<option value="">${type ? t("choose") : "—"}</option>` + sizes.map(s => `<option>${s}</option>`).join("");
+  sz.disabled = !type;
+  sz.value = sizes.includes(cur) ? cur : "";
+}
+
+function readItems() {
+  return [...document.querySelectorAll(".line")].map(div => ({
+    el: div,
+    type: div.querySelector(".ty").value,
+    size: div.querySelector(".sz").value,
+    qty: parseInt(div.querySelector(".qt").value, 10) || 0
+  }));
+}
+const validItem = (i) => CONFIG.types[i.type] && CONFIG.types[i.type].sizes.includes(i.size) && i.qty >= 1 && i.qty <= CONFIG.maxQty;
+
+function update() {
+  let total = 0;
+  const lines = readItems();
+  lines.forEach(i => {
+    const ok = CONFIG.types[i.type] && i.size;
+    const sub = ok ? CONFIG.types[i.type].price * i.qty : 0;
+    total += sub;
+    i.el.querySelector(".lt").textContent = ok ? kip(sub) : "—";
+    i.el.querySelector(".rm").disabled = lines.length === 1;
+  });
+  $("total").textContent = kip(total);
+  $("addLine").hidden = lines.length >= CONFIG.maxLines;
+  if ($("e_lines").dataset.k) validateLines(); // clear line errors as soon as they're fixed
+  return total;
+}
+
+/* ----- validation ----- */
+function setErr(id, key) {
+  const el = $(id);
+  if (key) { el.dataset.k = key; el.textContent = t(key); } else { delete el.dataset.k; el.textContent = ""; }
+}
+function validate() {
+  let ok = true;
+  const req = (inputId, errId, extra) => {
+    const v = $(inputId).value.trim();
+    let key = !v ? "e_required" : extra ? extra(v) : null;
+    $(inputId).classList.toggle("invalid", !!key);
+    setErr(errId, key);
+    if (key) ok = false;
+  };
+  req("name", "e_name");
+  req("klass", "e_klass");
+  req("wa", "e_wa", v => (v.replace(/\D/g, "").length >= 8 && /^[+\d\s().-]+$/.test(v)) ? null : "e_wa");
+
+  return validateLines() && ok;
+}
+function validateLines() {
+  const items = readItems();
+  let lineBad = false;
+  items.forEach(i => {
+    const bad = !validItem(i);
+    i.el.querySelector(".ty").classList.toggle("invalid", bad && !i.type);
+    i.el.querySelector(".sz").classList.toggle("invalid", bad && !!i.type && !i.size);
+    if (bad) lineBad = true;
+  });
+  setErr("e_lines", items.length === 0 ? "e_none" : lineBad ? "e_line" : null);
+  return items.length > 0 && !lineBad;
+}
+
+/* ----- submit ----- */
+let lastOrder = null;
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  setErr("formErr", null);
+  if (!validate()) {
+    setErr("formErr", "e_fix");
+    const first = document.querySelector(".invalid");
+    if (first) first.focus();
+    return;
+  }
+  if (!/^https:\/\/script\.google\.com\//.test(GOOGLE_SCRIPT_URL)) { setErr("formErr", "e_config"); return; }
+
+  const order = {
+    timestamp: new Date().toISOString(),
+    name: $("name").value.trim(),
+    class: $("klass").value.trim(),
+    whatsapp: $("wa").value.trim(),
+    items: readItems().map(({ type, size, qty }) => ({ type, size, qty })),
+    total: update(),
+    paid: $("paid").checked
+  };
+
+  const btn = $("submit");
+  btn.disabled = true;
+  btn.textContent = t("sending");
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(order)
+    });
+    // no-cors: the reply can't be read; a resolved fetch means the request reached Google.
+    lastOrder = order;
+    showConfirm(order);
+    $("form").hidden = true;
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = t("send");
+    setErr("formErr", "e_send");
+  }
+});
+
+function showConfirm(o) {
+  const esc = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const box = $("confirm");
+  box.hidden = false;
+  box.innerHTML = `<div class="confirm" role="status">
+    <h3>${t("ok_title")}</h3>
+    <div><b>${esc(o.name)}</b> · ${esc(o.class)} · ${esc(o.whatsapp)}</div>
+    <ul>${o.items.map(i => `<li>${t(i.type)} ${i.size} × ${i.qty} — ${kip(CONFIG.types[i.type].price * i.qty)}</li>`).join("")}</ul>
+    <div><b>${t("total")} : ${kip(o.total)}</b></div>
+    <div>${o.paid ? t("ok_paid") : t("ok_unpaid")}</div>
+    <p class="${o.paid ? "" : "warn"}">${o.paid ? t("ok_show") : t("ok_pay_now")}</p>
+  </div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ----- init ----- */
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; renderStatic(); update(); }));
+$("addLine").addEventListener("click", addLine);
+["name", "klass", "wa"].forEach(id => $(id).addEventListener("input", () => { $(id).classList.remove("invalid"); setErr("e_" + id, null); }));
+$("imgFront").src = CONFIG.images.front;
+$("imgBack").src = CONFIG.images.back;
+$("cName").textContent = CONFIG.contact.name;
+$("cPhone").textContent = CONFIG.contact.phone;
+$("waBtn").href = CONFIG.contact.wa;
+addLine();
+renderStatic();
+</script>
+</body>
+</html>
