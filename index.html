@@ -39,10 +39,10 @@
   .langs button[aria-pressed="true"]{background:var(--cream);color:var(--red-d);border-color:var(--cream)}
 
   /* header (poster style) */
-  header.hero{color:var(--cream);background:var(--red);padding:8px 0 30px}
+  header.hero{color:var(--cream);background:var(--red);padding:8px 0 22px}
   .years{display:inline-block;margin-bottom:10px;background:var(--cream);color:var(--red-d);font-weight:700;
     border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.04em}
-  .hero h1{margin:0;font:800 clamp(34px,7vw,56px)/1.05 var(--title);letter-spacing:-.02em}
+  .hero h1{margin:0;font:800 clamp(32px,5vw,46px)/1.05 var(--title);letter-spacing:-.02em}
   .hero h1 span{color:#b8e6a3}
   .hero p{margin:14px 0 0;max-width:46ch;font-size:17px;font-weight:600}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -68,7 +68,9 @@
   .toggle button{border:0;background:transparent;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;color:var(--muted);border-radius:9px;cursor:pointer}
   .toggle button[aria-pressed="true"]{background:var(--white);color:var(--red-d);box-shadow:0 1px 2px rgba(0,0,0,.15)}
   .hint{font-size:12px;color:var(--muted)}
-  .stage{position:relative;background:var(--white);border-radius:12px;overflow:hidden;aspect-ratio:4/5;cursor:zoom-in}
+  .stage{position:relative;background:var(--white);border-radius:12px;overflow:hidden;aspect-ratio:4/5;max-height:62vh;width:100%;cursor:zoom-in}
+  /* keep the whole sticky viewer (photo + prices) inside the screen on desktop */
+  @media (min-width:920px){.stage{max-height:max(280px,calc(100vh - 340px))}}
   .stage img{width:100%;height:100%;object-fit:contain}
   .lens{position:absolute;width:170px;height:170px;border-radius:50%;border:3px solid var(--white);
     box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;background-repeat:no-repeat;background-color:var(--white);display:none}
