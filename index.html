@@ -23,7 +23,8 @@
     --title:"Poppins","Noto Sans Lao",system-ui,sans-serif; --bg:#f7efe4; --line:#eadfce;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  /* whole page drawn at 85 % (user found everything too big) */
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;zoom:.85}
   body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Poppins","Noto Sans Lao",system-ui,sans-serif}
   img{max-width:100%;display:block}
   [hidden]{display:none!important}
@@ -90,7 +91,7 @@
   label,.lab{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--red-d)}
   .field{margin-bottom:14px}
   .help{font-size:12px;color:var(--muted);margin-top:4px}
-  input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;padding:12px;min-height:48px;
+  input[type=text],input[type=tel]{width:100%;font:inherit;font-size:19px;padding:12px;min-height:48px;/* 19px x .85 zoom = 16px on screen, so iPhones don't zoom in on focus */
     border:2px solid var(--cream-2);border-radius:12px;background:var(--white);color:var(--ink)}
   input:focus,button:focus-visible{outline:3px solid var(--green);outline-offset:1px}
   input.invalid{border-color:var(--red)}
@@ -607,7 +608,8 @@ $("sideToggle").addEventListener("click", (e) => { const b = e.target.closest("b
 const stage = $("stage"), lens = $("lens"), ZOOM = 2.6;
 stage.addEventListener("pointermove", (e) => {
   if (e.pointerType !== "mouse") return;
-  const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const b = stage.getBoundingClientRect(), k = stage.offsetWidth / b.width;   // k undoes the page zoom
+  const r = { width: stage.offsetWidth, height: stage.offsetHeight }, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
   if ($("mainImg").naturalWidth < r.width * 1.5) return;   // a small photo would only look blurry
   lens.style.display = "block";
   lens.style.left = (x - 85) + "px"; lens.style.top = (y - 85) + "px";
